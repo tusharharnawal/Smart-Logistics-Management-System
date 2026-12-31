@@ -1,0 +1,3969 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Logistics Management System — MCA ADS Submission Report</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #0F172A; margin: 0; background: #F1F5F9; line-height: 1.48; }
+  .container { max-width: 960px; margin: 0 auto; background: #FFFFFF; padding: 36px 42px; }
+  .cover { background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%); color: #FFF; padding: 68px 44px; border-radius: 14px; margin-bottom: 26px; }
+  .cover .tag { color: #93C5FD; font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
+  .cover h1 { font-size: 34px; margin: 12px 0 8px; }
+  .cover p { color: #CBD5E1; font-size: 15px; margin: 4px 0; }
+  .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 30px; }
+  .meta-card { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; padding: 12px 14px; }
+  .meta-card .lbl { font-size: 10px; color: #93C5FD; text-transform: uppercase; letter-spacing: 0.8px; }
+  .meta-card .val { font-size: 14px; font-weight: 600; margin-top: 2px; }
+  h2 { color: #0F172A; border-bottom: 2px solid #2563EB; padding-bottom: 6px; margin-top: 28px; font-size: 20px; }
+  h3 { color: #1E3A8A; margin: 16px 0 4px; font-size: 15.5px; }
+  .subtitle { color: #475569; font-size: 12px; margin: 0 0 10px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 12.5px; }
+  th, td { border: 1px solid #CBD5E1; padding: 8px 10px; text-align: left; }
+  th { background: #0F172A; color: #FFF; font-weight: 600; }
+  tr:nth-child(even) td { background: #F8FAFC; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; background: #DBEAFE; color: #1D4ED8; }
+  .ok { background: #ECFDF5; color: #059669; }
+  .shots-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 12px; }
+  .shot-card { border: 1px solid #CBD5E1; border-radius: 12px; padding: 10px; background: #F8FAFC; text-align: center; break-inside: avoid; }
+  .shot-card h4 { margin: 0 0 3px; font-size: 12.5px; color: #0F172A; text-align: left; }
+  .shot-card .cap { font-size: 10.5px; color: #64748B; margin-bottom: 8px; text-align: left; }
+  .shot-card img { width: 100%; max-width: 295px; border-radius: 10px; border: 1px solid #CBD5E1; }
+  pre { background: #F8FAFC; color: #0F172A; padding: 12px; border-radius: 8px; border: 1px solid #CBD5E1; font-size: 8.6px; line-height: 1.38; font-family: 'Consolas', 'Courier New', monospace; white-space: pre-wrap; word-break: break-word; }
+  .note { background: #EFF6FF; border-left: 4px solid #2563EB; padding: 9px 12px; border-radius: 6px; font-size: 11.8px; color: #1E293B; margin: 10px 0; }
+  .page-break { page-break-before: always; }
+  @page { size: A4; margin: 12mm; }
+  @media print {
+    body { background: #FFF; }
+    .container { padding: 0; max-width: 100%; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- COVER PAGE -->
+  <div class="cover">
+    <div class="tag">MCA — Advanced Data Structures Mini Project</div>
+    <h1>Smart Logistics Management System</h1>
+    <p>Native Android Studio Application (Java 17 · Material 3 · SQLite) with From-Scratch Advanced Data Structures &amp; Live Visualizations</p>
+    <div class="meta-grid">
+      <div class="meta-card"><div class="lbl">Platform</div><div class="val">Android Studio (API 26–36)</div></div>
+      <div class="meta-card"><div class="lbl">Database</div><div class="val">SQLite + MySQL Schema</div></div>
+      <div class="meta-card"><div class="lbl">Build &amp; Tests</div><div class="val">APK Built · 6/6 JUnit OK</div></div>
+      <div class="meta-card"><div class="lbl">Non-Linear DS</div><div class="val">Graph · Min-Heap · AVL Tree</div></div>
+      <div class="meta-card"><div class="lbl">Hash &amp; Linear DS</div><div class="val">HashMap · Linked List · Queue</div></div>
+      <div class="meta-card"><div class="lbl">Algorithm</div><div class="val">Dijkstra's Shortest Path</div></div>
+    </div>
+  </div>
+
+  <h2>1. Abstract &amp; Objectives</h2>
+  <p>The <strong>Smart Logistics Management System</strong> is an Android mobile application demonstrating practical, real-world applications of seven custom-implemented Advanced Data Structures. It manages shipments, warehouses, delivery routes, drivers, customers, priority dispatch scheduling, shipment tracking history, and analytics reports — persisted offline in SQLite with a matching MySQL schema for academic documentation.</p>
+
+  <h2>2. Advanced Data Structures &amp; Time Complexity</h2>
+  <table>
+    <thead>
+      <tr><th>Data Structure</th><th>Java Class</th><th>Application in System</th><th>Time Complexity</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Weighted Graph + Dijkstra</strong></td><td>WeightedGraph.java</td><td>Shortest route calculation &amp; relaxation trace (8 hubs, 12 edges)</td><td><span class="badge">O((V + E) log V)</span></td></tr>
+      <tr><td><strong>Binary Min-Heap</strong></td><td>MinHeap.java</td><td>Backs Dijkstra priority selection &amp; urgent dispatch heap</td><td><span class="badge">O(log n)</span></td></tr>
+      <tr><td><strong>Priority Queue</strong></td><td>ShipmentPriorityQueue.java</td><td>Dispatches P1 Critical shipments first (deadline tie-break)</td><td><span class="badge">O(log n)</span></td></tr>
+      <tr><td><strong>HashMap (Chaining)</strong></td><td>ShipmentHashMap.java</td><td>Fast Shipment ID lookup with bucket &amp; microsecond telemetry</td><td><span class="badge ok">avg O(1)</span></td></tr>
+      <tr><td><strong>AVL Tree</strong></td><td>AVLTree.java</td><td>Sorted shipment records with LL/RR/LR/RL rotations</td><td><span class="badge">O(log n)</span></td></tr>
+      <tr><td><strong>Singly Linked List</strong></td><td>ShipmentHistoryLinkedList.java</td><td>Chronological tracking audit trail per shipment</td><td><span class="badge ok">append O(1)</span></td></tr>
+      <tr><td><strong>FIFO Queue</strong></td><td>DispatchQueue.java</td><td>Standard pending dispatch ordering (front → rear)</td><td><span class="badge ok">O(1)</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. System Architecture</h2>
+  <svg viewBox="0 0 860 148" width="100%" style="border:1px solid #CBD5E1;border-radius:10px;background:#F8FAFC;">
+    <rect x="18" y="30" width="170" height="86" rx="10" fill="#0F172A"/>
+    <text x="103" y="64" fill="#93C5FD" font-size="11" font-weight="bold" text-anchor="middle">UI LAYER (ANDROID)</text>
+    <text x="103" y="84" fill="#FFF" font-size="12" text-anchor="middle">Material 3 Fragments</text>
+    <text x="103" y="101" fill="#CBD5E1" font-size="10.5" text-anchor="middle">Custom Canvas Charts</text>
+    <line x1="188" y1="73" x2="228" y2="73" stroke="#2563EB" stroke-width="3"/>
+    <polygon points="228,67 240,73 228,79" fill="#2563EB"/>
+    <rect x="240" y="30" width="170" height="86" rx="10" fill="#1D4ED8"/>
+    <text x="325" y="64" fill="#DBEAFE" font-size="11" font-weight="bold" text-anchor="middle">REPOSITORY LAYER</text>
+    <text x="325" y="84" fill="#FFF" font-size="12" text-anchor="middle">LogisticsRepository</text>
+    <text x="325" y="101" fill="#DBEAFE" font-size="10.5" text-anchor="middle">Syncs DB &amp; all 7 DS</text>
+    <line x1="410" y1="73" x2="450" y2="73" stroke="#2563EB" stroke-width="3"/>
+    <polygon points="450,67 462,73 450,79" fill="#2563EB"/>
+    <rect x="462" y="14" width="185" height="118" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="554" y="38" fill="#1D4ED8" font-size="11" font-weight="bold" text-anchor="middle">CUSTOM ADS ENGINE</text>
+    <text x="554" y="58" fill="#0F172A" font-size="11" text-anchor="middle">Graph + Dijkstra</text>
+    <text x="554" y="75" fill="#0F172A" font-size="11" text-anchor="middle">Min-Heap &amp; Priority Queue</text>
+    <text x="554" y="92" fill="#0F172A" font-size="11" text-anchor="middle">AVL Tree &amp; HashMap</text>
+    <text x="554" y="109" fill="#0F172A" font-size="11" text-anchor="middle">Linked List &amp; FIFO Queue</text>
+    <line x1="647" y1="73" x2="687" y2="73" stroke="#059669" stroke-width="3"/>
+    <polygon points="687,67 699,73 687,79" fill="#059669"/>
+    <rect x="699" y="30" width="142" height="86" rx="10" fill="#059669"/>
+    <text x="770" y="64" fill="#D1FAE5" font-size="11" font-weight="bold" text-anchor="middle">PERSISTENCE</text>
+    <text x="770" y="84" fill="#FFF" font-size="12" text-anchor="middle">SQLite DB</text>
+    <text x="770" y="101" fill="#D1FAE5" font-size="10.5" text-anchor="middle">+ MySQL SQL Schema</text>
+  </svg>
+
+  <h2>4. Unit Test Verification Summary</h2>
+  <table>
+    <thead><tr><th>JUnit Test Method</th><th>Data Structure Verified</th><th>Status</th><th>Time</th></tr></thead>
+    <tbody>
+      <tr><td>testWeightedGraphDijkstraShortestPath</td><td>WeightedGraph + Dijkstra</td><td><span class="badge ok">PASSED</span></td><td>7 ms</td></tr>
+      <tr><td>testMinHeapOrderingAndRemove</td><td>MinHeap</td><td><span class="badge ok">PASSED</span></td><td>0 ms</td></tr>
+      <tr><td>testPriorityQueueOrdersByPriorityThenDeadline</td><td>ShipmentPriorityQueue</td><td><span class="badge ok">PASSED</span></td><td>11 ms</td></tr>
+      <tr><td>testCustomHashMapResizeAndLookup</td><td>ShipmentHashMap (resize + chaining)</td><td><span class="badge ok">PASSED</span></td><td>3 ms</td></tr>
+      <tr><td>testAvlTreeBalanceAndTraversals</td><td>AVLTree (rotations + delete)</td><td><span class="badge ok">PASSED</span></td><td>2 ms</td></tr>
+      <tr><td>testHistoryLinkedListAndDispatchQueue</td><td>LinkedList + DispatchQueue</td><td><span class="badge ok">PASSED</span></td><td>3 ms</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SCREENSHOTS PAGES -->
+  <section class="page-break">
+    <h2>5. Application Screen Previews (Part 1 of 2)</h2>
+    <div class="note"><strong>Note:</strong> These PNG images are rendered UI previews matching the app's exact Material 3 layout, seeded dataset, and Dijkstra route results (<code>DEL → HYD → CHN = 2,200 km</code>). You may replace any file in <code>submission/screenshots/</code> with live Android Studio emulator screenshots if desired.</div>
+    <div class="shots-grid">
+      <div class="shot-card"><h4>Fig 5.1 — Dashboard</h4><div class="cap">KPIs, Status Bar Chart &amp; Priority Donut</div><img src="screenshots/01_dashboard.png"></div>
+      <div class="shot-card"><h4>Fig 5.2 — Shipments</h4><div class="cap">O(1) HashMap lookup &amp; AVL-sorted list</div><img src="screenshots/02_shipments.png"></div>
+    </div>
+  </section>
+
+  <section class="page-break">
+    <h2>5. Application Screen Previews (Part 2 of 2)</h2>
+    <div class="shots-grid">
+      <div class="shot-card"><h4>Fig 5.3 — Route Optimization (Dijkstra)</h4><div class="cap">Interactive graph &amp; relaxation trace</div><img src="screenshots/03_routes.png"></div>
+      <div class="shot-card"><h4>Fig 5.4 — Tracking (Linked List)</h4><div class="cap">HashMap lookup + chronological event chain</div><img src="screenshots/04_tracking.png"></div>
+    </div>
+  </section>
+
+  <section class="page-break">
+    <h2>5. Operations &amp; ADS Lab Previews (Part 3 of 4)</h2>
+    <div class="shots-grid">
+      <div class="shot-card"><h4>Fig 5.5 — Priority Min-Heap Queue</h4><div class="cap">Binary Min-Heap tree, array &amp; Extract-Min</div><img src="screenshots/05_priority_heap.png"></div>
+      <div class="shot-card"><h4>Fig 5.6 — ADS Lab (AVL, HashMap, Queue)</h4><div class="cap">AVL balance factors, chaining buckets &amp; FIFO queue</div><img src="screenshots/06_ads_lab.png"></div>
+    </div>
+  </section>
+
+  <section class="page-break">
+    <h2>5. Warehouses &amp; Reports Previews (Part 4 of 4)</h2>
+    <div class="shots-grid">
+      <div class="shot-card"><h4>Fig 5.7 — Warehouse Inventory</h4><div class="cap">8 hubs with capacity utilization bars</div><img src="screenshots/07_warehouses.png"></div>
+      <div class="shot-card"><h4>Fig 5.8 — Reports &amp; CSV Export</h4><div class="cap">Utilization bar chart, completion donut &amp; CSV share</div><img src="screenshots/08_reports.png"></div>
+    </div>
+  </section>
+
+  <!-- SOURCE CODES -->
+  <div class="page-break">
+    <h2>6. Complete Project Source Code Listings</h2>
+    <p class="subtitle">All core Java classes, SQLite helper, Repository, MySQL schema, UI Fragments, and JUnit 4 unit tests.</p>
+  </div>
+  <section class="code-block page-break">
+  <h3>1. Weighted Graph &amp; Dijkstra&#39;s Algorithm</h3>
+  <p class="subtitle">ds/WeightedGraph.java — Adjacency list graph using custom MinHeap for O((V+E) log V) shortest route calculation</p>
+  <pre><code>package com.smartlogistics.ds;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * Custom Weighted Adjacency-List Graph representing warehouses and highway corridors.
+ * Implements Dijkstra&#39;s Shortest Path Algorithm using our custom MinHeap&lt;NodeState&gt;.
+ */
+public class WeightedGraph {
+
+    public static class Edge {
+        public final String to;
+        public final double distanceKm;
+        public final double travelHours;
+        public final String trafficLevel;
+
+        public Edge(String to, double distanceKm, double travelHours, String trafficLevel) {
+            this.to = to;
+            this.distanceKm = distanceKm;
+            this.travelHours = travelHours;
+            this.trafficLevel = trafficLevel;
+        }
+    }
+
+    public static class NodeState implements Comparable&lt;NodeState&gt; {
+        public final String node;
+        public final double distance;
+
+        public NodeState(String node, double distance) {
+            this.node = node;
+            this.distance = distance;
+        }
+
+        @Override
+        public int compareTo(NodeState other) {
+            return Double.compare(this.distance, other.distance);
+        }
+    }
+
+    public static class RouteResult {
+        public final List&lt;String&gt; path;
+        public final double totalDistanceKm;
+        public final double totalHours;
+        public final List&lt;String&gt; steps;
+        public final int relaxedEdges;
+        public final boolean found;
+
+        public RouteResult(List&lt;String&gt; path, double totalDistanceKm, double totalHours,
+                           List&lt;String&gt; steps, int relaxedEdges, boolean found) {
+            this.path = path;
+            this.totalDistanceKm = totalDistanceKm;
+            this.totalHours = totalHours;
+            this.steps = steps;
+            this.relaxedEdges = relaxedEdges;
+            this.found = found;
+        }
+
+        public String getPathString() {
+            if (!found || path.isEmpty()) return &quot;No route found&quot;;
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i &lt; path.size(); i++) {
+                if (i &gt; 0) sb.append(&quot; -&gt; &quot;);
+                sb.append(path.get(i));
+            }
+            return sb.toString();
+        }
+    }
+
+    private final Map&lt;String, List&lt;Edge&gt;&gt; adjacencyList = new HashMap&lt;&gt;();
+
+    public void clear() {
+        adjacencyList.clear();
+    }
+
+    public void addVertex(String code) {
+        if (code == null) return;
+        String key = code.trim().toUpperCase();
+        if (!adjacencyList.containsKey(key)) {
+            adjacencyList.put(key, new ArrayList&lt;&gt;());
+        }
+    }
+
+    /**
+     * Adds or updates an undirected road edge between two warehouse hubs.
+     */
+    public void addUndirectedEdge(String from, String to, double distanceKm,
+                                  double travelHours, String trafficLevel) {
+        String u = from.trim().toUpperCase();
+        String v = to.trim().toUpperCase();
+        if (u.equals(v)) return;
+        addVertex(u);
+        addVertex(v);
+        upsertEdge(u, v, distanceKm, travelHours, trafficLevel);
+        upsertEdge(v, u, distanceKm, travelHours, trafficLevel);
+    }
+
+    private void upsertEdge(String u, String v, double distanceKm,
+                            double travelHours, String trafficLevel) {
+        List&lt;Edge&gt; edges = adjacencyList.get(u);
+        for (int i = 0; i &lt; edges.size(); i++) {
+            if (edges.get(i).to.equals(v)) {
+                edges.set(i, new Edge(v, distanceKm, travelHours, trafficLevel));
+                return;
+            }
+        }
+        edges.add(new Edge(v, distanceKm, travelHours, trafficLevel));
+    }
+
+    public Set&lt;String&gt; getVertices() {
+        return Collections.unmodifiableSet(adjacencyList.keySet());
+    }
+
+    public List&lt;Edge&gt; getNeighbors(String code) {
+        List&lt;Edge&gt; list = adjacencyList.get(code.toUpperCase());
+        return list == null ? Collections.emptyList() : Collections.unmodifiableList(list);
+    }
+
+    public int getVertexCount() {
+        return adjacencyList.size();
+    }
+
+    public int getEdgeCount() {
+        int sum = 0;
+        for (List&lt;Edge&gt; list : adjacencyList.values()) {
+            sum += list.size();
+        }
+        return sum / 2; // undirected
+    }
+
+    /**
+     * Dijkstra&#39;s Shortest Path Algorithm backed by our custom MinHeap.
+     * Records a human-readable relaxation trace for MCA ADS demonstration.
+     */
+    public RouteResult dijkstra(String sourceCode, String targetCode) {
+        List&lt;String&gt; trace = new ArrayList&lt;&gt;();
+        if (sourceCode == null || targetCode == null) {
+            return new RouteResult(Collections.emptyList(), 0, 0, trace, 0, false);
+        }
+
+        String src = sourceCode.trim().toUpperCase();
+        String dst = targetCode.trim().toUpperCase();
+
+        if (!adjacencyList.containsKey(src) || !adjacencyList.containsKey(dst)) {
+            trace.add(&quot;ERROR: Source or destination hub not present in graph.&quot;);
+            return new RouteResult(Collections.emptyList(), 0, 0, trace, 0, false);
+        }
+
+        if (src.equals(dst)) {
+            trace.add(&quot;Source equals destination (&quot; + src + &quot;). Total distance = 0 km.&quot;);
+            List&lt;String&gt; single = new ArrayList&lt;&gt;();
+            single.add(src);
+            return new RouteResult(single, 0, 0, trace, 0, true);
+        }
+
+        Map&lt;String, Double&gt; dist = new HashMap&lt;&gt;();
+        Map&lt;String, Double&gt; hours = new HashMap&lt;&gt;();
+        Map&lt;String, String&gt; prev = new HashMap&lt;&gt;();
+        Set&lt;String&gt; visited = new HashSet&lt;&gt;();
+
+        for (String v : adjacencyList.keySet()) {
+            dist.put(v, Double.POSITIVE_INFINITY);
+            hours.put(v, Double.POSITIVE_INFINITY);
+        }
+        dist.put(src, 0.0);
+        hours.put(src, 0.0);
+
+        MinHeap&lt;NodeState&gt; minHeap = new MinHeap&lt;&gt;();
+        minHeap.insert(new NodeState(src, 0.0));
+        trace.add(&quot;INIT: Push (&quot; + src + &quot;, 0 km) into Min-Heap.&quot;);
+
+        int relaxedCount = 0;
+        while (!minHeap.isEmpty()) {
+            NodeState current = minHeap.extractMin();
+            String u = current.node;
+            if (visited.contains(u)) continue;
+            visited.add(u);
+
+            trace.add(String.format(&quot;POP: %s (dist=%.0f km)&quot;, u, current.distance));
+            if (u.equals(dst)) {
+                trace.add(&quot;TARGET REACHED: &quot; + dst);
+                break;
+            }
+
+            List&lt;Edge&gt; neighbors = adjacencyList.get(u);
+            if (neighbors == null) continue;
+            for (Edge edge : neighbors) {
+                if (visited.contains(edge.to)) continue;
+                double altDist = dist.get(u) + edge.distanceKm;
+                double altHours = hours.get(u) + edge.travelHours;
+                if (altDist &lt; dist.get(edge.to)) {
+                    double oldDist = dist.get(edge.to);
+                    dist.put(edge.to, altDist);
+                    hours.put(edge.to, altHours);
+                    prev.put(edge.to, u);
+                    minHeap.insert(new NodeState(edge.to, altDist));
+                    relaxedCount++;
+                    String oldText = Double.isInfinite(oldDist) ? &quot;∞&quot; : String.format(&quot;%.0f&quot;, oldDist);
+                    trace.add(String.format(&quot;  RELAX %s -&gt; %s: %s -&gt; %.0f km (+%.0f km)&quot;,
+                            u, edge.to, oldText, altDist, edge.distanceKm));
+                }
+            }
+        }
+
+        if (Double.isInfinite(dist.get(dst))) {
+            trace.add(&quot;UNREACHABLE: No connecting path from &quot; + src + &quot; to &quot; + dst);
+            return new RouteResult(Collections.emptyList(), 0, 0, trace, relaxedCount, false);
+        }
+
+        List&lt;String&gt; path = new ArrayList&lt;&gt;();
+        String step = dst;
+        while (step != null) {
+            path.add(step);
+            step = prev.get(step);
+        }
+        Collections.reverse(path);
+
+        return new RouteResult(path, dist.get(dst), hours.get(dst), trace, relaxedCount, true);
+    }
+}
+</code></pre>
+</section><section class="code-block page-break">
+  <h3>2. Binary Min-Heap</h3>
+  <p class="subtitle">ds/MinHeap.java — Array-based binary heap with sift-up, sift-down, extractMin, and remove</p>
+  <pre><code>package com.smartlogistics.ds;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.NoSuchElementException;
+
+/**
+ * Custom generic array-based Binary Min-Heap.
+ * Time Complexity:
+ *  - insert(): O(log n)
+ *  - extractMin(): O(log n)
+ *  - peek(): O(1)
+ *  - remove(): O(n) locate + O(log n) reheapify
+ */
+public class MinHeap&lt;T extends Comparable&lt;T&gt;&gt; {
+
+    private Object[] heap;
+    private int size;
+    private int totalSiftOps;
+
+    public MinHeap() {
+        this(16);
+    }
+
+    public MinHeap(int initialCapacity) {
+        this.heap = new Object[Math.max(4, initialCapacity)];
+        this.size = 0;
+        this.totalSiftOps = 0;
+    }
+
+    public int size() {
+        return size;
+    }
+
+    public boolean isEmpty() {
+        return size == 0;
+    }
+
+    public int getTotalSiftOps() {
+        return totalSiftOps;
+    }
+
+    public void clear() {
+        for (int i = 0; i &lt; size; i++) {
+            heap[i] = null;
+        }
+        size = 0;
+    }
+
+    public void insert(T item) {
+        if (item == null) throw new IllegalArgumentException(&quot;Cannot insert null into MinHeap&quot;);
+        ensureCapacity();
+        heap[size] = item;
+        siftUp(size);
+        size++;
+    }
+
+    @SuppressWarnings(&quot;unchecked&quot;)
+    public T peek() {
+        if (size == 0) throw new NoSuchElementException(&quot;MinHeap is empty&quot;);
+        return (T) heap[0];
+    }
+
+    @SuppressWarnings(&quot;unchecked&quot;)
+    public T extractMin() {
+        if (size == 0) throw new NoSuchElementException(&quot;MinHeap is empty&quot;);
+        T min = (T) heap[0];
+        size--;
+        heap[0] = heap[size];
+        heap[size] = null;
+        if (size &gt; 0) {
+            siftDown(0);
+        }
+        return min;
+    }
+
+    @SuppressWarnings(&quot;unchecked&quot;)
+    public boolean remove(T target) {
+        if (target == null) return false;
+        int index = -1;
+        for (int i = 0; i &lt; size; i++) {
+            if (target.equals(heap[i])) {
+                index = i;
+                break;
+            }
+        }
+        if (index == -1) return false;
+
+        size--;
+        if (index == size) {
+            heap[index] = null;
+            return true;
+        }
+        heap[index] = heap[size];
+        heap[size] = null;
+        int parent = (index - 1) / 2;
+        if (index &gt; 0 &amp;&amp; ((T) heap[index]).compareTo((T) heap[parent]) &lt; 0) {
+            siftUp(index);
+        } else {
+            siftDown(index);
+        }
+        return true;
+    }
+
+    /**
+     * Returns heap elements in backing-array level-order (for tree &amp; array visualization).
+     */
+    @SuppressWarnings(&quot;unchecked&quot;)
+    public List&lt;T&gt; toArraySnapshot() {
+        List&lt;T&gt; snapshot = new ArrayList&lt;&gt;(size);
+        for (int i = 0; i &lt; size; i++) {
+            snapshot.add((T) heap[i]);
+        }
+        return snapshot;
+    }
+
+    /**
+     * Returns a sorted copy by repeatedly extracting from a cloned MinHeap (Heap Sort).
+     */
+    public List&lt;T&gt; toSortedList() {
+        MinHeap&lt;T&gt; copy = new MinHeap&lt;&gt;(Math.max(4, size));
+        for (int i = 0; i &lt; size; i++) {
+            @SuppressWarnings(&quot;unchecked&quot;)
+            T item = (T) heap[i];
+            copy.insert(item);
+        }
+        List&lt;T&gt; sorted = new ArrayList&lt;&gt;(size);
+        while (!copy.isEmpty()) {
+            sorted.add(copy.extractMin());
+        }
+        return sorted;
+    }
+
+    @SuppressWarnings(&quot;unchecked&quot;)
+    private void siftUp(int idx) {
+        int current = idx;
+        while (current &gt; 0) {
+            int parent = (current - 1) / 2;
+            T currItem = (T) heap[current];
+            T parentItem = (T) heap[parent];
+            if (currItem.compareTo(parentItem) &lt; 0) {
+                swap(current, parent);
+                current = parent;
+                totalSiftOps++;
+            } else {
+                break;
+            }
+        }
+    }
+
+    @SuppressWarnings(&quot;unchecked&quot;)
+    private void siftDown(int idx) {
+        int current = idx;
+        while (true) {
+            int left = 2 * current + 1;
+            int right = 2 * current + 2;
+            int smallest = current;
+
+            if (left &lt; size &amp;&amp; ((T) heap[left]).compareTo((T) heap[smallest]) &lt; 0) {
+                smallest = left;
+            }
+            if (right &lt; size &amp;&amp; ((T) heap[right]).compareTo((T) heap[smallest]) &lt; 0) {
+                smallest = right;
+            }
+            if (smallest != current) {
+                swap(current, smallest);
+                current = smallest;
+                totalSiftOps++;
+            } else {
+                break;
+            }
+        }
+    }
+
+    private void swap(int i, int j) {
+        Object tmp = heap[i];
+        heap[i] = heap[j];
+        heap[j] = tmp;
+    }
+
+    private void ensureCapacity() {
+        if (size == heap.length) {
+            Object[] grown = new Object[heap.length * 2];
+            System.arraycopy(heap, 0, grown, 0, size);
+            heap = grown;
+        }
+    }
+}
+</code></pre>
+</section><section class="code-block page-break">
+  <h3>3. Shipment Priority Queue</h3>
+  <p class="subtitle">ds/ShipmentPriorityQueue.java — Urgent shipment scheduler backed by MinHeap</p>
+  <pre><code>package com.smartlogistics.ds;
+
+import com.smartlogistics.model.Shipment;
+
+import java.util.List;
+
+/**
+ * Priority Queue backed by our custom binary MinHeap.
+ * Prioritizes urgent shipments (CRITICAL=1 &gt; HIGH=2 &gt; MEDIUM=3 &gt; LOW=4),
+ * breaking ties by earliest deadline and shipment ID.
+ */
+public class ShipmentPriorityQueue {
+
+    private final MinHeap&lt;Shipment&gt; minHeap = new MinHeap&lt;&gt;();
+
+    public void enqueue(Shipment shipment) {
+        if (shipment == null) return;
+        removeById(shipment.getId());
+        minHeap.insert(shipment);
+    }
+
+    public Shipment dequeueUrgent() {
+        return minHeap.isEmpty() ? null : minHeap.extractMin();
+    }
+
+    public Shipment peekUrgent() {
+        return minHeap.isEmpty() ? null : minHeap.peek();
+    }
+
+    public boolean removeById(String shipmentId) {
+        if (shipmentId == null) return false;
+        List&lt;Shipment&gt; items = minHeap.toArraySnapshot();
+        for (Shipment s : items) {
+            if (s.getId().equalsIgnoreCase(shipmentId)) {
+                return minHeap.remove(s);
+            }
+        }
+        return false;
+    }
+
+    public void clear() {
+        minHeap.clear();
+    }
+
+    public int size() {
+        return minHeap.size();
+    }
+
+    public boolean isEmpty() {
+        return minHeap.isEmpty();
+    }
+
+    public List&lt;Shipment&gt; getHeapArraySnapshot() {
+        return minHeap.toArraySnapshot();
+    }
+
+    public List&lt;Shipment&gt; getPrioritizedList() {
+        return minHeap.toSortedList();
+    }
+
+    public int getTotalSiftOps() {
+        return minHeap.getTotalSiftOps();
+    }
+}
+</code></pre>
+</section><section class="code-block page-break">
+  <h3>4. Custom HashMap (Separate Chaining)</h3>
+  <p class="subtitle">ds/ShipmentHashMap.java — Polynomial rolling hash, linked-list buckets, dynamic resize at 0.75 load factor</p>
+  <pre><code>package com.smartlogistics.ds;
+
+import com.smartlogistics.model.Shipment;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Custom Hash Table using Separate Chaining (Linked List buckets)
+ * with polynomial rolling hash and dynamic resizing at load factor 0.75.
+ * Provides O(1) average-case lookup by Shipment ID.
+ */
+public class ShipmentHashMap {
+
+    public static class EntryNode {
+        public final String key;
+        public Shipment value;
+        public EntryNode next;
+
+        public EntryNode(String key, Shipment value, EntryNode next) {
+            this.key = key;
+            this.value = value;
+            this.next = next;
+        }
+    }
+
+    public static class LookupResult {
+        public final Shipment shipment;
+        public final int bucketIndex;
+        public final int steps;
+        public final long elapsedMicros;
+
+        public LookupResult(Shipment shipment, int bucketIndex, int steps, long elapsedMicros) {
+            this.shipment = shipment;
+            this.bucketIndex = bucketIndex;
+            this.steps = steps;
+            this.elapsedMicros = elapsedMicros;
+        }
+    }
+
+    private static final float MAX_LOAD_FACTOR = 0.75f;
+    private EntryNode[] buckets;
+    private int size;
+    private int collisions;
+    private int resizeCount;
+
+    public ShipmentHashMap() {
+        this(16);
+    }
+
+    public ShipmentHashMap(int initialCapacity) {
+        this.buckets = new EntryNode[Math.max(8, initialCapacity)];
+        this.size = 0;
+        this.collisions = 0;
+        this.resizeCount = 0;
+    }
+
+    private int computeBucket(String key, int capacity) {
+        // Polynomial rolling hash (base 31)
+        int hash = 0;
+        String norm = key.trim().toUpperCase();
+        for (int i = 0; i &lt; norm.length(); i++) {
+            hash = 31 * hash + norm.charAt(i);
+        }
+        return (hash &amp; 0x7fffffff) % capacity;
+    }
+
+    public void clear() {
+        buckets = new EntryNode[16];
+        size = 0;
+        collisions = 0;
+        resizeCount = 0;
+    }
+
+    public void put(String id, Shipment shipment) {
+        if (id == null || shipment == null) return;
+        String key = id.trim().toUpperCase();
+        if ((float) (size + 1) / buckets.length &gt; MAX_LOAD_FACTOR) {
+            resize(buckets.length * 2);
+        }
+
+        int index = computeBucket(key, buckets.length);
+        EntryNode head = buckets[index];
+        EntryNode curr = head;
+        while (curr != null) {
+            if (curr.key.equals(key)) {
+                curr.value = shipment;
+                return;
+            }
+            curr = curr.next;
+        }
+        if (head != null) {
+            collisions++;
+        }
+        buckets[index] = new EntryNode(key, shipment, head);
+        size++;
+    }
+
+    public Shipment get(String id) {
+        return lookupWithStats(id).shipment;
+    }
+
+    public LookupResult lookupWithStats(String id) {
+        long startNs = System.nanoTime();
+        if (id == null || id.trim().isEmpty()) {
+            return new LookupResult(null, -1, 0, 0);
+        }
+        String key = id.trim().toUpperCase();
+        int index = computeBucket(key, buckets.length);
+        EntryNode curr = buckets[index];
+        int steps = 0;
+        while (curr != null) {
+            steps++;
+            if (curr.key.equals(key)) {
+                long elapsedUs = Math.max(1, (System.nanoTime() - startNs) / 1000L);
+                return new LookupResult(curr.value, index, steps, elapsedUs);
+            }
+            curr = curr.next;
+        }
+        long elapsedUs = Math.max(1, (System.nanoTime() - startNs) / 1000L);
+        return new LookupResult(null, index, steps, elapsedUs);
+    }
+
+    public boolean remove(String id) {
+        if (id == null) return false;
+        String key = id.trim().toUpperCase();
+        int index = computeBucket(key, buckets.length);
+        EntryNode curr = buckets[index];
+        EntryNode prev = null;
+        while (curr != null) {
+            if (curr.key.equals(key)) {
+                if (prev == null) {
+                    buckets[index] = curr.next;
+                } else {
+                    prev.next = curr.next;
+                }
+                size--;
+                return true;
+            }
+            prev = curr;
+            curr = curr.next;
+        }
+        return false;
+    }
+
+    private void resize(int newCapacity) {
+        EntryNode[] oldBuckets = buckets;
+        buckets = new EntryNode[newCapacity];
+        collisions = 0;
+        resizeCount++;
+        for (EntryNode head : oldBuckets) {
+            EntryNode curr = head;
+            while (curr != null) {
+                int newIdx = computeBucket(curr.key, newCapacity);
+                if (buckets[newIdx] != null) {
+                    collisions++;
+                }
+                buckets[newIdx] = new EntryNode(curr.key, curr.value, buckets[newIdx]);
+                curr = curr.next;
+            }
+        }
+    }
+
+    public int size() { return size; }
+    public int getCapacity() { return buckets.length; }
+    public int getCollisions() { return collisions; }
+    public int getResizeCount() { return resizeCount; }
+    public float getLoadFactor() { return (float) size / buckets.length; }
+
+    public int getOccupiedBuckets() {
+        int count = 0;
+        for (EntryNode head : buckets) {
+            if (head != null) count++;
+        }
+        return count;
+    }
+
+    public List&lt;List&lt;String&gt;&gt; getBucketChainsSnapshot() {
+        List&lt;List&lt;String&gt;&gt; snapshot = new ArrayList&lt;&gt;(buckets.length);
+        for (EntryNode head : buckets) {
+            List&lt;String&gt; chain = new ArrayList&lt;&gt;();
+            EntryNode curr = head;
+            while (curr != null) {
+                chain.add(curr.key);
+                curr = curr.next;
+            }
+            snapshot.add(chain);
+        }
+        return snapshot;
+    }
+
+    public List&lt;Shipment&gt; getAllValues() {
+        List&lt;Shipment&gt; all = new ArrayList&lt;&gt;(size);
+        for (EntryNode head : buckets) {
+            EntryNode curr = head;
+            while (curr != null) {
+                all.add(curr.value);
+                curr = curr.next;
+            }
+        }
+        return all;
+    }
+}
+</code></pre>
+</section><section class="code-block page-break">
+  <h3>5. Self-Balancing AVL Tree</h3>
+  <p class="subtitle">ds/AVLTree.java — LL, RR, LR, RL rotations maintaining sorted shipment records in O(log n)</p>
+  <pre><code>package com.smartlogistics.ds;
+
+import com.smartlogistics.model.Shipment;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Custom Self-Balancing AVL Tree maintaining sorted Shipment records keyed by Shipment ID.
+ * Implements LL, RR, LR, and RL rotations and logs every rotation for MCA ADS visualization.
+ * Time Complexity: O(log n) insert, delete, search.
+ */
+public class AVLTree {
+
+    public static class Node {
+        public String key;
+        public Shipment value;
+        public int height;
+        public Node left;
+        public Node right;
+
+        public Node(String key, Shipment value) {
+            this.key = key;
+            this.value = value;
+            this.height = 1;
+        }
+    }
+
+    private Node root;
+    private int size;
+    private final List&lt;String&gt; rotationLog = new ArrayList&lt;&gt;();
+
+    public void clear() {
+        root = null;
+        size = 0;
+        rotationLog.clear();
+    }
+
+    public int size() {
+        return size;
+    }
+
+    public int getHeight() {
+        return height(root);
+    }
+
+    public Node getRoot() {
+        return root;
+    }
+
+    public List&lt;String&gt; getRotationLog() {
+        return new ArrayList&lt;&gt;(rotationLog);
+    }
+
+    private int height(Node n) {
+        return n == null ? 0 : n.height;
+    }
+
+    public int getBalanceFactor(Node n) {
+        return n == null ? 0 : height(n.left) - height(n.right);
+    }
+
+    private void updateHeight(Node n) {
+        n.height = 1 + Math.max(height(n.left), height(n.right));
+    }
+
+    private Node rotateRight(Node y, String reason) {
+        Node x = y.left;
+        Node t2 = x.right;
+
+        x.right = y;
+        y.left = t2;
+
+        updateHeight(y);
+        updateHeight(x);
+
+        logRotation(reason + &quot; right-rotate @ &quot; + y.key + &quot; -&gt; new root &quot; + x.key);
+        return x;
+    }
+
+    private Node rotateLeft(Node x, String reason) {
+        Node y = x.right;
+        Node t2 = y.left;
+
+        y.left = x;
+        x.right = t2;
+
+        updateHeight(x);
+        updateHeight(y);
+
+        logRotation(reason + &quot; left-rotate @ &quot; + x.key + &quot; -&gt; new root &quot; + y.key);
+        return y;
+    }
+
+    private void logRotation(String entry) {
+        if (rotationLog.size() &gt; 25) {
+            rotationLog.remove(0);
+        }
+        rotationLog.add(entry);
+    }
+
+    public void insert(Shipment shipment) {
+        if (shipment == null) return;
+        String key = shipment.getId().trim().toUpperCase();
+        root = insertNode(root, key, shipment);
+    }
+
+    private Node insertNode(Node node, String key, Shipment shipment) {
+        if (node == null) {
+            size++;
+            return new Node(key, shipment);
+        }
+
+        int cmp = key.compareTo(node.key);
+        if (cmp &lt; 0) {
+            node.left = insertNode(node.left, key, shipment);
+        } else if (cmp &gt; 0) {
+            node.right = insertNode(node.right, key, shipment);
+        } else {
+            node.value = shipment;
+            return node;
+        }
+
+        updateHeight(node);
+        return rebalance(node);
+    }
+
+    public void delete(String id) {
+        if (id == null) return;
+        root = deleteNode(root, id.trim().toUpperCase());
+    }
+
+    private Node deleteNode(Node node, String key) {
+        if (node == null) return null;
+
+        int cmp = key.compareTo(node.key);
+        if (cmp &lt; 0) {
+            node.left = deleteNode(node.left, key);
+        } else if (cmp &gt; 0) {
+            node.right = deleteNode(node.right, key);
+        } else {
+            size--;
+            if (node.left == null || node.right == null) {
+                node = (node.left != null) ? node.left : node.right;
+            } else {
+                Node successor = minNode(node.right);
+                node.key = successor.key;
+                node.value = successor.value;
+                node.right = deleteNode(node.right, successor.key);
+                size++; // compensate inner decrement
+            }
+        }
+
+        if (node == null) return null;
+        updateHeight(node);
+        return rebalance(node);
+    }
+
+    private Node rebalance(Node node) {
+        int balance = getBalanceFactor(node);
+
+        // Left-Left
+        if (balance &gt; 1 &amp;&amp; getBalanceFactor(node.left) &gt;= 0) {
+            return rotateRight(node, &quot;[LL]&quot;);
+        }
+        // Left-Right
+        if (balance &gt; 1 &amp;&amp; getBalanceFactor(node.left) &lt; 0) {
+            node.left = rotateLeft(node.left, &quot;[LR step1]&quot;);
+            return rotateRight(node, &quot;[LR step2]&quot;);
+        }
+        // Right-Right
+        if (balance &lt; -1 &amp;&amp; getBalanceFactor(node.right) &lt;= 0) {
+            return rotateLeft(node, &quot;[RR]&quot;);
+        }
+        // Right-Left
+        if (balance &lt; -1 &amp;&amp; getBalanceFactor(node.right) &gt; 0) {
+            node.right = rotateRight(node.right, &quot;[RL step1]&quot;);
+            return rotateLeft(node, &quot;[RL step2]&quot;);
+        }
+        return node;
+    }
+
+    private Node minNode(Node n) {
+        Node curr = n;
+        while (curr.left != null) curr = curr.left;
+        return curr;
+    }
+
+    public Shipment search(String id) {
+        if (id == null) return null;
+        String key = id.trim().toUpperCase();
+        Node curr = root;
+        while (curr != null) {
+            int cmp = key.compareTo(curr.key);
+            if (cmp == 0) return curr.value;
+            curr = (cmp &lt; 0) ? curr.left : curr.right;
+        }
+        return null;
+    }
+
+    public List&lt;Shipment&gt; inOrderTraversal() {
+        List&lt;Shipment&gt; result = new ArrayList&lt;&gt;();
+        inOrder(root, result);
+        return result;
+    }
+
+    private void inOrder(Node node, List&lt;Shipment&gt; out) {
+        if (node == null) return;
+        inOrder(node.left, out);
+        out.add(node.value);
+        inOrder(node.right, out);
+    }
+
+    public List&lt;String&gt; preOrderKeys() {
+        List&lt;String&gt; keys = new ArrayList&lt;&gt;();
+        preOrder(root, keys);
+        return keys;
+    }
+
+    private void preOrder(Node node, List&lt;String&gt; out) {
+        if (node == null) return;
+        out.add(node.key);
+        preOrder(node.left, out);
+        preOrder(node.right, out);
+    }
+}
+</code></pre>
+</section><section class="code-block page-break">
+  <h3>6. Shipment History Linked List</h3>
+  <p class="subtitle">ds/ShipmentHistoryLinkedList.java — Singly linked list with head/tail pointers for O(1) event append</p>
+  <pre><code>package com.smartlogistics.ds;
+
+import com.smartlogistics.model.ShipmentEvent;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Custom Singly Linked List maintaining immutable-style chronological shipment history events.
+ * Uses head &amp; tail pointers for O(1) append.
+ */
+public class ShipmentHistoryLinkedList {
+
+    public static class Node {
+        public final ShipmentEvent event;
+        public Node next;
+
+        public Node(ShipmentEvent event) {
+            this.event = event;
+        }
+    }
+
+    private Node head;
+    private Node tail;
+    private int size;
+
+    public void append(ShipmentEvent event) {
+        if (event == null) return;
+        Node node = new Node(event);
+        if (head == null) {
+            head = node;
+            tail = node;
+        } else {
+            tail.next = node;
+            tail = node;
+        }
+        size++;
+    }
+
+    public Node getHead() {
+        return head;
+    }
+
+    public int size() {
+        return size;
+    }
+
+    public boolean isEmpty() {
+        return size == 0;
+    }
+
+    public void clear() {
+        head = null;
+        tail = null;
+        size = 0;
+    }
+
+    public List&lt;ShipmentEvent&gt; toList() {
+        List&lt;ShipmentEvent&gt; events = new ArrayList&lt;&gt;(size);
+        Node curr = head;
+        while (curr != null) {
+            events.add(curr.event);
+            curr = curr.next;
+        }
+        return events;
+    }
+}
+</code></pre>
+</section><section class="code-block page-break">
+  <h3>7. FIFO Dispatch Queue</h3>
+  <p class="subtitle">ds/DispatchQueue.java — Linked-node queue for standard dispatch scheduling</p>
+  <pre><code>package com.smartlogistics.ds;
+
+import com.smartlogistics.model.Shipment;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Custom FIFO Queue implemented with linked nodes for standard shipment dispatch ordering.
+ * Time Complexity: enqueue O(1), dequeue O(1), peek O(1).
+ */
+public class DispatchQueue {
+
+    private static class Node {
+        final Shipment data;
+        Node next;
+
+        Node(Shipment data) {
+            this.data = data;
+        }
+    }
+
+    private Node front;
+    private Node rear;
+    private int size;
+
+    public void enqueue(Shipment shipment) {
+        if (shipment == null) return;
+        removeById(shipment.getId());
+        Node node = new Node(shipment);
+        if (rear == null) {
+            front = node;
+            rear = node;
+        } else {
+            rear.next = node;
+            rear = node;
+        }
+        size++;
+    }
+
+    public Shipment dequeue() {
+        if (front == null) return null;
+        Shipment val = front.data;
+        front = front.next;
+        if (front == null) rear = null;
+        size--;
+        return val;
+    }
+
+    public Shipment peek() {
+        return front == null ? null : front.data;
+    }
+
+    public boolean removeById(String shipmentId) {
+        if (shipmentId == null || front == null) return false;
+        Node curr = front;
+        Node prev = null;
+        while (curr != null) {
+            if (curr.data.getId().equalsIgnoreCase(shipmentId)) {
+                if (prev == null) {
+                    front = curr.next;
+                } else {
+                    prev.next = curr.next;
+                }
+                if (curr == rear) {
+                    rear = prev;
+                }
+                size--;
+                return true;
+            }
+            prev = curr;
+            curr = curr.next;
+        }
+        return false;
+    }
+
+    public void clear() {
+        front = null;
+        rear = null;
+        size = 0;
+    }
+
+    public int size() {
+        return size;
+    }
+
+    public boolean isEmpty() {
+        return size == 0;
+    }
+
+    public List&lt;Shipment&gt; toList() {
+        List&lt;Shipment&gt; list = new ArrayList&lt;&gt;(size);
+        Node curr = front;
+        while (curr != null) {
+            list.add(curr.data);
+            curr = curr.next;
+        }
+        return list;
+    }
+}
+</code></pre>
+</section><section class="code-block page-break">
+  <h3>8. SQLite Database Helper</h3>
+  <p class="subtitle">data/LogisticsDatabaseHelper.java — Offline persistence mirroring the MySQL schema</p>
+  <pre><code>package com.smartlogistics.data;
+
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+
+import com.smartlogistics.model.Customer;
+import com.smartlogistics.model.Driver;
+import com.smartlogistics.model.RouteEdge;
+import com.smartlogistics.model.Shipment;
+import com.smartlogistics.model.ShipmentEvent;
+import com.smartlogistics.model.Warehouse;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Local SQLite persistence mirroring the MySQL schema included in database/smart_logistics_mysql.sql.
+ * Enables zero-setup offline execution directly inside Android Studio / Emulator.
+ */
+public class LogisticsDatabaseHelper extends SQLiteOpenHelper {
+
+    public static final String DB_NAME = &quot;smart_logistics.db&quot;;
+    public static final int DB_VERSION = 1;
+
+    private static final String TABLE_WAREHOUSES = &quot;warehouses&quot;;
+    private static final String TABLE_EDGES = &quot;route_edges&quot;;
+    private static final String TABLE_DRIVERS = &quot;drivers&quot;;
+    private static final String TABLE_CUSTOMERS = &quot;customers&quot;;
+    private static final String TABLE_SHIPMENTS = &quot;shipments&quot;;
+    private static final String TABLE_EVENTS = &quot;shipment_events&quot;;
+
+    public LogisticsDatabaseHelper(Context context) {
+        super(context, DB_NAME, null, DB_VERSION);
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        db.execSQL(&quot;CREATE TABLE &quot; + TABLE_WAREHOUSES + &quot; (&quot; +
+                &quot;code TEXT PRIMARY KEY,&quot; +
+                &quot;name TEXT NOT NULL,&quot; +
+                &quot;city TEXT NOT NULL,&quot; +
+                &quot;capacity INTEGER NOT NULL,&quot; +
+                &quot;used_stock INTEGER NOT NULL,&quot; +
+                &quot;manager_name TEXT,&quot; +
+                &quot;phone TEXT,&quot; +
+                &quot;map_x REAL NOT NULL,&quot; +
+                &quot;map_y REAL NOT NULL&quot; +
+                &quot;)&quot;);
+
+        db.execSQL(&quot;CREATE TABLE &quot; + TABLE_EDGES + &quot; (&quot; +
+                &quot;id INTEGER PRIMARY KEY AUTOINCREMENT,&quot; +
+                &quot;from_code TEXT NOT NULL,&quot; +
+                &quot;to_code TEXT NOT NULL,&quot; +
+                &quot;distance_km REAL NOT NULL,&quot; +
+                &quot;travel_hours REAL NOT NULL,&quot; +
+                &quot;traffic_level TEXT NOT NULL&quot; +
+                &quot;)&quot;);
+
+        db.execSQL(&quot;CREATE TABLE &quot; + TABLE_DRIVERS + &quot; (&quot; +
+                &quot;id TEXT PRIMARY KEY,&quot; +
+                &quot;name TEXT NOT NULL,&quot; +
+                &quot;phone TEXT,&quot; +
+                &quot;vehicle_number TEXT,&quot; +
+                &quot;vehicle_type TEXT,&quot; +
+                &quot;status TEXT NOT NULL,&quot; +
+                &quot;current_city TEXT,&quot; +
+                &quot;completed_deliveries INTEGER NOT NULL DEFAULT 0&quot; +
+                &quot;)&quot;);
+
+        db.execSQL(&quot;CREATE TABLE &quot; + TABLE_CUSTOMERS + &quot; (&quot; +
+                &quot;id TEXT PRIMARY KEY,&quot; +
+                &quot;name TEXT NOT NULL,&quot; +
+                &quot;email TEXT,&quot; +
+                &quot;phone TEXT,&quot; +
+                &quot;company TEXT,&quot; +
+                &quot;city TEXT&quot; +
+                &quot;)&quot;);
+
+        db.execSQL(&quot;CREATE TABLE &quot; + TABLE_SHIPMENTS + &quot; (&quot; +
+                &quot;id TEXT PRIMARY KEY,&quot; +
+                &quot;customer_id TEXT,&quot; +
+                &quot;customer_name TEXT,&quot; +
+                &quot;origin_code TEXT NOT NULL,&quot; +
+                &quot;destination_code TEXT NOT NULL,&quot; +
+                &quot;status TEXT NOT NULL,&quot; +
+                &quot;priority INTEGER NOT NULL,&quot; +
+                &quot;weight_kg REAL NOT NULL,&quot; +
+                &quot;distance_km REAL NOT NULL,&quot; +
+                &quot;route_path TEXT,&quot; +
+                &quot;driver_id TEXT,&quot; +
+                &quot;driver_name TEXT,&quot; +
+                &quot;description TEXT,&quot; +
+                &quot;deadline_millis INTEGER NOT NULL,&quot; +
+                &quot;created_at_millis INTEGER NOT NULL,&quot; +
+                &quot;updated_at_millis INTEGER NOT NULL&quot; +
+                &quot;)&quot;);
+
+        db.execSQL(&quot;CREATE TABLE &quot; + TABLE_EVENTS + &quot; (&quot; +
+                &quot;id INTEGER PRIMARY KEY AUTOINCREMENT,&quot; +
+                &quot;shipment_id TEXT NOT NULL,&quot; +
+                &quot;status TEXT NOT NULL,&quot; +
+                &quot;location TEXT NOT NULL,&quot; +
+                &quot;note TEXT,&quot; +
+                &quot;timestamp_millis INTEGER NOT NULL&quot; +
+                &quot;)&quot;);
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        db.execSQL(&quot;DROP TABLE IF EXISTS &quot; + TABLE_EVENTS);
+        db.execSQL(&quot;DROP TABLE IF EXISTS &quot; + TABLE_SHIPMENTS);
+        db.execSQL(&quot;DROP TABLE IF EXISTS &quot; + TABLE_CUSTOMERS);
+        db.execSQL(&quot;DROP TABLE IF EXISTS &quot; + TABLE_DRIVERS);
+        db.execSQL(&quot;DROP TABLE IF EXISTS &quot; + TABLE_EDGES);
+        db.execSQL(&quot;DROP TABLE IF EXISTS &quot; + TABLE_WAREHOUSES);
+        onCreate(db);
+    }
+
+    public boolean isEmpty() {
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor c = db.rawQuery(&quot;SELECT COUNT(*) FROM &quot; + TABLE_WAREHOUSES, null);
+        try {
+            if (c.moveToFirst()) return c.getInt(0) == 0;
+            return true;
+        } finally {
+            c.close();
+        }
+    }
+
+    // ---- Warehouses ----
+    public void upsertWarehouse(Warehouse w) {
+        SQLiteDatabase db = getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put(&quot;code&quot;, w.getCode().toUpperCase());
+        cv.put(&quot;name&quot;, w.getName());
+        cv.put(&quot;city&quot;, w.getCity());
+        cv.put(&quot;capacity&quot;, w.getCapacity());
+        cv.put(&quot;used_stock&quot;, w.getUsedStock());
+        cv.put(&quot;manager_name&quot;, w.getManagerName());
+        cv.put(&quot;phone&quot;, w.getPhone());
+        cv.put(&quot;map_x&quot;, w.getMapX());
+        cv.put(&quot;map_y&quot;, w.getMapY());
+        db.insertWithOnConflict(TABLE_WAREHOUSES, null, cv, SQLiteDatabase.CONFLICT_REPLACE);
+    }
+
+    public List&lt;Warehouse&gt; getAllWarehouses() {
+        List&lt;Warehouse&gt; list = new ArrayList&lt;&gt;();
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor c = db.rawQuery(&quot;SELECT * FROM &quot; + TABLE_WAREHOUSES + &quot; ORDER BY code ASC&quot;, null);
+        try {
+            while (c.moveToNext()) {
+                list.add(new Warehouse(
+                        c.getString(c.getColumnIndexOrThrow(&quot;code&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;name&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;city&quot;)),
+                        c.getInt(c.getColumnIndexOrThrow(&quot;capacity&quot;)),
+                        c.getInt(c.getColumnIndexOrThrow(&quot;used_stock&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;manager_name&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;phone&quot;)),
+                        c.getFloat(c.getColumnIndexOrThrow(&quot;map_x&quot;)),
+                        c.getFloat(c.getColumnIndexOrThrow(&quot;map_y&quot;))
+                ));
+            }
+        } finally {
+            c.close();
+        }
+        return list;
+    }
+
+    // ---- Route Edges ----
+    public long upsertEdge(RouteEdge edge) {
+        SQLiteDatabase db = getWritableDatabase();
+        String u = edge.getFromCode().toUpperCase();
+        String v = edge.getToCode().toUpperCase();
+        Cursor c = db.rawQuery(
+                &quot;SELECT id FROM &quot; + TABLE_EDGES + &quot; WHERE (from_code=? AND to_code=?) OR (from_code=? AND to_code=?)&quot;,
+                new String[]{u, v, v, u});
+        ContentValues cv = new ContentValues();
+        cv.put(&quot;from_code&quot;, u);
+        cv.put(&quot;to_code&quot;, v);
+        cv.put(&quot;distance_km&quot;, edge.getDistanceKm());
+        cv.put(&quot;travel_hours&quot;, edge.getTravelHours());
+        cv.put(&quot;traffic_level&quot;, edge.getTrafficLevel());
+        try {
+            if (c.moveToFirst()) {
+                long id = c.getLong(0);
+                db.update(TABLE_EDGES, cv, &quot;id=?&quot;, new String[]{String.valueOf(id)});
+                return id;
+            }
+        } finally {
+            c.close();
+        }
+        return db.insert(TABLE_EDGES, null, cv);
+    }
+
+    public List&lt;RouteEdge&gt; getAllEdges() {
+        List&lt;RouteEdge&gt; list = new ArrayList&lt;&gt;();
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor c = db.rawQuery(&quot;SELECT * FROM &quot; + TABLE_EDGES + &quot; ORDER BY id ASC&quot;, null);
+        try {
+            while (c.moveToNext()) {
+                list.add(new RouteEdge(
+                        c.getLong(c.getColumnIndexOrThrow(&quot;id&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;from_code&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;to_code&quot;)),
+                        c.getDouble(c.getColumnIndexOrThrow(&quot;distance_km&quot;)),
+                        c.getDouble(c.getColumnIndexOrThrow(&quot;travel_hours&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;traffic_level&quot;))
+                ));
+            }
+        } finally {
+            c.close();
+        }
+        return list;
+    }
+
+    // ---- Drivers ----
+    public void upsertDriver(Driver d) {
+        SQLiteDatabase db = getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put(&quot;id&quot;, d.getId());
+        cv.put(&quot;name&quot;, d.getName());
+        cv.put(&quot;phone&quot;, d.getPhone());
+        cv.put(&quot;vehicle_number&quot;, d.getVehicleNumber());
+        cv.put(&quot;vehicle_type&quot;, d.getVehicleType());
+        cv.put(&quot;status&quot;, d.getStatus());
+        cv.put(&quot;current_city&quot;, d.getCurrentCity());
+        cv.put(&quot;completed_deliveries&quot;, d.getCompletedDeliveries());
+        db.insertWithOnConflict(TABLE_DRIVERS, null, cv, SQLiteDatabase.CONFLICT_REPLACE);
+    }
+
+    public List&lt;Driver&gt; getAllDrivers() {
+        List&lt;Driver&gt; list = new ArrayList&lt;&gt;();
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor c = db.rawQuery(&quot;SELECT * FROM &quot; + TABLE_DRIVERS + &quot; ORDER BY name ASC&quot;, null);
+        try {
+            while (c.moveToNext()) {
+                list.add(new Driver(
+                        c.getString(c.getColumnIndexOrThrow(&quot;id&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;name&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;phone&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;vehicle_number&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;vehicle_type&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;status&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;current_city&quot;)),
+                        c.getInt(c.getColumnIndexOrThrow(&quot;completed_deliveries&quot;))
+                ));
+            }
+        } finally {
+            c.close();
+        }
+        return list;
+    }
+
+    // ---- Customers ----
+    public void upsertCustomer(Customer customer) {
+        SQLiteDatabase db = getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put(&quot;id&quot;, customer.getId());
+        cv.put(&quot;name&quot;, customer.getName());
+        cv.put(&quot;email&quot;, customer.getEmail());
+        cv.put(&quot;phone&quot;, customer.getPhone());
+        cv.put(&quot;company&quot;, customer.getCompany());
+        cv.put(&quot;city&quot;, customer.getCity());
+        db.insertWithOnConflict(TABLE_CUSTOMERS, null, cv, SQLiteDatabase.CONFLICT_REPLACE);
+    }
+
+    public List&lt;Customer&gt; getAllCustomers() {
+        List&lt;Customer&gt; list = new ArrayList&lt;&gt;();
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor c = db.rawQuery(&quot;SELECT * FROM &quot; + TABLE_CUSTOMERS + &quot; ORDER BY name ASC&quot;, null);
+        try {
+            while (c.moveToNext()) {
+                list.add(new Customer(
+                        c.getString(c.getColumnIndexOrThrow(&quot;id&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;name&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;email&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;phone&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;company&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;city&quot;))
+                ));
+            }
+        } finally {
+            c.close();
+        }
+        return list;
+    }
+
+    // ---- Shipments ----
+    public void upsertShipment(Shipment s) {
+        SQLiteDatabase db = getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put(&quot;id&quot;, s.getId().toUpperCase());
+        cv.put(&quot;customer_id&quot;, s.getCustomerId());
+        cv.put(&quot;customer_name&quot;, s.getCustomerName());
+        cv.put(&quot;origin_code&quot;, s.getOriginCode().toUpperCase());
+        cv.put(&quot;destination_code&quot;, s.getDestinationCode().toUpperCase());
+        cv.put(&quot;status&quot;, s.getStatus());
+        cv.put(&quot;priority&quot;, s.getPriority());
+        cv.put(&quot;weight_kg&quot;, s.getWeightKg());
+        cv.put(&quot;distance_km&quot;, s.getDistanceKm());
+        cv.put(&quot;route_path&quot;, s.getRoutePath());
+        cv.put(&quot;driver_id&quot;, s.getDriverId());
+        cv.put(&quot;driver_name&quot;, s.getDriverName());
+        cv.put(&quot;description&quot;, s.getDescription());
+        cv.put(&quot;deadline_millis&quot;, s.getDeadlineMillis());
+        cv.put(&quot;created_at_millis&quot;, s.getCreatedAtMillis());
+        cv.put(&quot;updated_at_millis&quot;, s.getUpdatedAtMillis());
+        db.insertWithOnConflict(TABLE_SHIPMENTS, null, cv, SQLiteDatabase.CONFLICT_REPLACE);
+    }
+
+    public void deleteShipment(String id) {
+        SQLiteDatabase db = getWritableDatabase();
+        db.delete(TABLE_EVENTS, &quot;shipment_id=?&quot;, new String[]{id.toUpperCase()});
+        db.delete(TABLE_SHIPMENTS, &quot;id=?&quot;, new String[]{id.toUpperCase()});
+    }
+
+    public List&lt;Shipment&gt; getAllShipments() {
+        List&lt;Shipment&gt; list = new ArrayList&lt;&gt;();
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor c = db.rawQuery(&quot;SELECT * FROM &quot; + TABLE_SHIPMENTS + &quot; ORDER BY created_at_millis DESC&quot;, null);
+        try {
+            while (c.moveToNext()) {
+                list.add(new Shipment(
+                        c.getString(c.getColumnIndexOrThrow(&quot;id&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;customer_id&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;customer_name&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;origin_code&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;destination_code&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;status&quot;)),
+                        c.getInt(c.getColumnIndexOrThrow(&quot;priority&quot;)),
+                        c.getDouble(c.getColumnIndexOrThrow(&quot;weight_kg&quot;)),
+                        c.getDouble(c.getColumnIndexOrThrow(&quot;distance_km&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;route_path&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;driver_id&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;driver_name&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;description&quot;)),
+                        c.getLong(c.getColumnIndexOrThrow(&quot;deadline_millis&quot;)),
+                        c.getLong(c.getColumnIndexOrThrow(&quot;created_at_millis&quot;)),
+                        c.getLong(c.getColumnIndexOrThrow(&quot;updated_at_millis&quot;))
+                ));
+            }
+        } finally {
+            c.close();
+        }
+        return list;
+    }
+
+    // ---- Events (History Linked List backing store) ----
+    public long insertEvent(ShipmentEvent e) {
+        SQLiteDatabase db = getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put(&quot;shipment_id&quot;, e.getShipmentId().toUpperCase());
+        cv.put(&quot;status&quot;, e.getStatus());
+        cv.put(&quot;location&quot;, e.getLocation());
+        cv.put(&quot;note&quot;, e.getNote());
+        cv.put(&quot;timestamp_millis&quot;, e.getTimestampMillis());
+        return db.insert(TABLE_EVENTS, null, cv);
+    }
+
+    public List&lt;ShipmentEvent&gt; getEventsForShipment(String shipmentId) {
+        List&lt;ShipmentEvent&gt; list = new ArrayList&lt;&gt;();
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor c = db.rawQuery(
+                &quot;SELECT * FROM &quot; + TABLE_EVENTS + &quot; WHERE shipment_id=? ORDER BY timestamp_millis ASC, id ASC&quot;,
+                new String[]{shipmentId.toUpperCase()});
+        try {
+            while (c.moveToNext()) {
+                list.add(new ShipmentEvent(
+                        c.getLong(c.getColumnIndexOrThrow(&quot;id&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;shipment_id&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;status&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;location&quot;)),
+                        c.getString(c.getColumnIndexOrThrow(&quot;note&quot;)),
+                        c.getLong(c.getColumnIndexOrThrow(&quot;timestamp_millis&quot;))
+                ));
+            }
+        } finally {
+            c.close();
+        }
+        return list;
+    }
+}
+</code></pre>
+</section><section class="code-block page-break">
+  <h3>9. Logistics Repository (DS + DB Sync)</h3>
+  <p class="subtitle">data/LogisticsRepository.java — Single source of truth synchronizing SQLite with all 7 custom data structures</p>
+  <pre><code>package com.smartlogistics.data;
+
+import android.content.Context;
+
+import com.smartlogistics.ds.AVLTree;
+import com.smartlogistics.ds.DispatchQueue;
+import com.smartlogistics.ds.ShipmentHashMap;
+import com.smartlogistics.ds.ShipmentHistoryLinkedList;
+import com.smartlogistics.ds.ShipmentPriorityQueue;
+import com.smartlogistics.ds.WeightedGraph;
+import com.smartlogistics.model.Customer;
+import com.smartlogistics.model.Driver;
+import com.smartlogistics.model.RouteEdge;
+import com.smartlogistics.model.Shipment;
+import com.smartlogistics.model.ShipmentEvent;
+import com.smartlogistics.model.Warehouse;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Single source of truth synchronizing SQLite persistence with ALL custom
+ * Advanced Data Structures:
+ *  - WeightedGraph + Dijkstra&#39;s Algorithm
+ *  - ShipmentHashMap (custom separate-chaining hash table)
+ *  - AVLTree (self-balancing sorted shipment records)
+ *  - ShipmentPriorityQueue (backed by custom binary MinHeap)
+ *  - DispatchQueue (custom FIFO linked-node queue)
+ *  - ShipmentHistoryLinkedList (per-shipment event audit chain)
+ */
+public class LogisticsRepository {
+
+    public interface DataChangeListener {
+        void onDataChanged();
+    }
+
+    private static LogisticsRepository instance;
+
+    private final LogisticsDatabaseHelper dbHelper;
+    private final WeightedGraph graph = new WeightedGraph();
+    private final ShipmentHashMap shipmentHashMap = new ShipmentHashMap();
+    private final AVLTree avlTree = new AVLTree();
+    private final ShipmentPriorityQueue priorityQueue = new ShipmentPriorityQueue();
+    private final DispatchQueue dispatchQueue = new DispatchQueue();
+    private final Map&lt;String, ShipmentHistoryLinkedList&gt; historyMap = new HashMap&lt;&gt;();
+
+    private final List&lt;Warehouse&gt; warehouses = new ArrayList&lt;&gt;();
+    private final List&lt;RouteEdge&gt; routeEdges = new ArrayList&lt;&gt;();
+    private final List&lt;Driver&gt; drivers = new ArrayList&lt;&gt;();
+    private final List&lt;Customer&gt; customers = new ArrayList&lt;&gt;();
+    private final List&lt;DataChangeListener&gt; listeners = new ArrayList&lt;&gt;();
+
+    private int nextShipmentSeq = 1011;
+    private int nextDriverSeq = 107;
+    private int nextCustomerSeq = 207;
+
+    private LogisticsRepository(Context context) {
+        this.dbHelper = new LogisticsDatabaseHelper(context.getApplicationContext());
+        if (dbHelper.isEmpty()) {
+            seedDatabase();
+        }
+        reloadAllFromDb();
+    }
+
+    public static synchronized LogisticsRepository getInstance(Context context) {
+        if (instance == null) {
+            instance = new LogisticsRepository(context);
+        }
+        return instance;
+    }
+
+    public void addListener(DataChangeListener listener) {
+        if (listener != null &amp;&amp; !listeners.contains(listener)) {
+            listeners.add(listener);
+        }
+    }
+
+    public void removeListener(DataChangeListener listener) {
+        listeners.remove(listener);
+    }
+
+    private void notifyListeners() {
+        for (DataChangeListener l : new ArrayList&lt;&gt;(listeners)) {
+            l.onDataChanged();
+        }
+    }
+
+    private void reloadAllFromDb() {
+        warehouses.clear();
+        warehouses.addAll(dbHelper.getAllWarehouses());
+
+        routeEdges.clear();
+        routeEdges.addAll(dbHelper.getAllEdges());
+
+        drivers.clear();
+        drivers.addAll(dbHelper.getAllDrivers());
+
+        customers.clear();
+        customers.addAll(dbHelper.getAllCustomers());
+
+        // Rebuild Graph
+        graph.clear();
+        for (Warehouse w : warehouses) {
+            graph.addVertex(w.getCode());
+        }
+        for (RouteEdge e : routeEdges) {
+            graph.addUndirectedEdge(e.getFromCode(), e.getToCode(),
+                    e.getDistanceKm(), e.getTravelHours(), e.getTrafficLevel());
+        }
+
+        // Rebuild HashMap, AVLTree, MinHeap PQ, FIFO DispatchQueue, History Linked Lists
+        shipmentHashMap.clear();
+        avlTree.clear();
+        priorityQueue.clear();
+        dispatchQueue.clear();
+        historyMap.clear();
+
+        List&lt;Shipment&gt; shipments = dbHelper.getAllShipments();
+        int maxSeq = 1010;
+        for (Shipment s : shipments) {
+            shipmentHashMap.put(s.getId(), s);
+            avlTree.insert(s);
+            if (!Shipment.STATUS_DELIVERED.equals(s.getStatus())) {
+                priorityQueue.enqueue(s);
+                if (Shipment.STATUS_PENDING.equals(s.getStatus())
+                        || Shipment.STATUS_SCHEDULED.equals(s.getStatus())) {
+                    dispatchQueue.enqueue(s);
+                }
+            }
+            ShipmentHistoryLinkedList history = new ShipmentHistoryLinkedList();
+            for (ShipmentEvent ev : dbHelper.getEventsForShipment(s.getId())) {
+                history.append(ev);
+            }
+            historyMap.put(s.getId().toUpperCase(), history);
+
+            try {
+                if (s.getId().startsWith(&quot;SHP-&quot;)) {
+                    maxSeq = Math.max(maxSeq, Integer.parseInt(s.getId().substring(4)));
+                }
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        nextShipmentSeq = maxSeq + 1;
+
+        int maxDrv = 100;
+        for (Driver d : drivers) {
+            try {
+                if (d.getId().startsWith(&quot;DRV-&quot;)) {
+                    maxDrv = Math.max(maxDrv, Integer.parseInt(d.getId().substring(4)));
+                }
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        nextDriverSeq = maxDrv + 1;
+
+        int maxCust = 200;
+        for (Customer c : customers) {
+            try {
+                if (c.getId().startsWith(&quot;CUS-&quot;)) {
+                    maxCust = Math.max(maxCust, Integer.parseInt(c.getId().substring(4)));
+                }
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        nextCustomerSeq = maxCust + 1;
+    }
+
+    // ---- Accessors for Data Structures ----
+    public WeightedGraph getGraph() { return graph; }
+    public ShipmentHashMap getShipmentHashMap() { return shipmentHashMap; }
+    public AVLTree getAvlTree() { return avlTree; }
+    public ShipmentPriorityQueue getPriorityQueue() { return priorityQueue; }
+    public DispatchQueue getDispatchQueue() { return dispatchQueue; }
+
+    public ShipmentHistoryLinkedList getHistoryForShipment(String shipmentId) {
+        if (shipmentId == null) return new ShipmentHistoryLinkedList();
+        ShipmentHistoryLinkedList list = historyMap.get(shipmentId.trim().toUpperCase());
+        return list == null ? new ShipmentHistoryLinkedList() : list;
+    }
+
+    // ---- Entity Lists ----
+    public List&lt;Warehouse&gt; getWarehouses() { return new ArrayList&lt;&gt;(warehouses); }
+    public List&lt;RouteEdge&gt; getRouteEdges() { return new ArrayList&lt;&gt;(routeEdges); }
+    public List&lt;Driver&gt; getDrivers() { return new ArrayList&lt;&gt;(drivers); }
+    public List&lt;Customer&gt; getCustomers() { return new ArrayList&lt;&gt;(customers); }
+    public List&lt;Shipment&gt; getAllShipmentsSortedByAvl() { return avlTree.inOrderTraversal(); }
+    public List&lt;Shipment&gt; getAllShipments() { return dbHelper.getAllShipments(); }
+
+    public Warehouse getWarehouseByCode(String code) {
+        if (code == null) return null;
+        for (Warehouse w : warehouses) {
+            if (w.getCode().equalsIgnoreCase(code.trim())) return w;
+        }
+        return null;
+    }
+
+    public Driver getDriverById(String id) {
+        if (id == null) return null;
+        for (Driver d : drivers) {
+            if (d.getId().equalsIgnoreCase(id)) return d;
+        }
+        return null;
+    }
+
+    public Customer getCustomerById(String id) {
+        if (id == null) return null;
+        for (Customer c : customers) {
+            if (c.getId().equalsIgnoreCase(id)) return c;
+        }
+        return null;
+    }
+
+    public List&lt;Shipment&gt; getShipmentsForCustomer(String customerId) {
+        List&lt;Shipment&gt; result = new ArrayList&lt;&gt;();
+        for (Shipment s : avlTree.inOrderTraversal()) {
+            if (customerId != null &amp;&amp; customerId.equals(s.getCustomerId())) {
+                result.add(s);
+            }
+        }
+        return result;
+    }
+
+    // ---- Mutating Operations ----
+    public String generateShipmentId() {
+        return &quot;SHP-&quot; + (nextShipmentSeq++);
+    }
+
+    public ShipmentHashMap.LookupResult findShipmentFast(String id) {
+        return shipmentHashMap.lookupWithStats(id);
+    }
+
+    public WeightedGraph.RouteResult findShortestRoute(String fromCode, String toCode) {
+        return graph.dijkstra(fromCode, toCode);
+    }
+
+    public Shipment createShipment(Customer customer, String originCode, String destCode,
+                                   int priority, double weightKg, String description,
+                                   Driver driver, int deadlineHours) {
+        String id = generateShipmentId();
+        WeightedGraph.RouteResult route = graph.dijkstra(originCode, destCode);
+        long now = System.currentTimeMillis();
+        long deadline = now + (deadlineHours * 3600_000L);
+        String status = (driver != null) ? Shipment.STATUS_SCHEDULED : Shipment.STATUS_PENDING;
+
+        Shipment s = new Shipment(
+                id,
+                customer != null ? customer.getId() : &quot;CUS-201&quot;,
+                customer != null ? customer.getName() : &quot;Walk-in Client&quot;,
+                originCode.toUpperCase(),
+                destCode.toUpperCase(),
+                status,
+                priority,
+                weightKg,
+                route.found ? route.totalDistanceKm : 0,
+                route.found ? route.getPathString() : originCode + &quot; -&gt; &quot; + destCode,
+                driver != null ? driver.getId() : null,
+                driver != null ? driver.getName() : &quot;Unassigned&quot;,
+                description,
+                deadline,
+                now,
+                now
+        );
+
+        dbHelper.upsertShipment(s);
+        shipmentHashMap.put(s.getId(), s);
+        avlTree.insert(s);
+        priorityQueue.enqueue(s);
+        dispatchQueue.enqueue(s);
+
+        ShipmentHistoryLinkedList history = new ShipmentHistoryLinkedList();
+        historyMap.put(s.getId(), history);
+        appendEventInternal(s.getId(), Shipment.STATUS_PENDING, originCode,
+                &quot;Shipment created. Route via Dijkstra: &quot; + s.getRoutePath(), now);
+
+        if (driver != null) {
+            appendEventInternal(s.getId(), Shipment.STATUS_SCHEDULED, originCode,
+                    &quot;Assigned to driver &quot; + driver.getName() + &quot; (&quot; + driver.getVehicleNumber() + &quot;)&quot;, now + 1000);
+            driver.setStatus(Driver.STATUS_ON_DELIVERY);
+            dbHelper.upsertDriver(driver);
+        }
+
+        notifyListeners();
+        return s;
+    }
+
+    public void updateShipmentStatus(String shipmentId, String newStatus, String location, String note) {
+        Shipment s = shipmentHashMap.get(shipmentId);
+        if (s == null) return;
+        long now = System.currentTimeMillis();
+        s.setStatus(newStatus);
+        s.setUpdatedAtMillis(now);
+        dbHelper.upsertShipment(s);
+        shipmentHashMap.put(s.getId(), s);
+        avlTree.insert(s);
+
+        if (Shipment.STATUS_DELIVERED.equals(newStatus)) {
+            priorityQueue.removeById(s.getId());
+            dispatchQueue.removeById(s.getId());
+            if (s.getDriverId() != null) {
+                Driver d = getDriverById(s.getDriverId());
+                if (d != null) {
+                    d.setStatus(Driver.STATUS_AVAILABLE);
+                    d.setCompletedDeliveries(d.getCompletedDeliveries() + 1);
+                    d.setCurrentCity(location);
+                    dbHelper.upsertDriver(d);
+                }
+            }
+        } else {
+            priorityQueue.enqueue(s);
+            if (Shipment.STATUS_IN_TRANSIT.equals(newStatus)
+                    || Shipment.STATUS_OUT_FOR_DELIVERY.equals(newStatus)) {
+                dispatchQueue.removeById(s.getId());
+            } else {
+                dispatchQueue.enqueue(s);
+            }
+        }
+
+        appendEventInternal(s.getId(), newStatus, location, note, now);
+        notifyListeners();
+    }
+
+    public void updateShipmentPriority(String shipmentId, int newPriority) {
+        Shipment s = shipmentHashMap.get(shipmentId);
+        if (s == null) return;
+        s.setPriority(newPriority);
+        s.setUpdatedAtMillis(System.currentTimeMillis());
+        dbHelper.upsertShipment(s);
+        shipmentHashMap.put(s.getId(), s);
+        avlTree.insert(s);
+        if (!Shipment.STATUS_DELIVERED.equals(s.getStatus())) {
+            priorityQueue.enqueue(s);
+        }
+        appendEventInternal(s.getId(), s.getStatus(), s.getOriginCode(),
+                &quot;Priority updated to &quot; + Shipment.priorityLabelFor(newPriority), System.currentTimeMillis());
+        notifyListeners();
+    }
+
+    public void assignDriverToShipment(String shipmentId, Driver driver) {
+        Shipment s = shipmentHashMap.get(shipmentId);
+        if (s == null || driver == null) return;
+        s.setDriverId(driver.getId());
+        s.setDriverName(driver.getName());
+        if (Shipment.STATUS_PENDING.equals(s.getStatus())) {
+            s.setStatus(Shipment.STATUS_SCHEDULED);
+        }
+        s.setUpdatedAtMillis(System.currentTimeMillis());
+        dbHelper.upsertShipment(s);
+        driver.setStatus(Driver.STATUS_ON_DELIVERY);
+        dbHelper.upsertDriver(driver);
+        shipmentHashMap.put(s.getId(), s);
+        avlTree.insert(s);
+        if (!Shipment.STATUS_DELIVERED.equals(s.getStatus())) {
+            priorityQueue.enqueue(s);
+        }
+        appendEventInternal(s.getId(), s.getStatus(), s.getOriginCode(),
+                &quot;Assigned driver &quot; + driver.getName() + &quot; (&quot; + driver.getVehicleNumber() + &quot;)&quot;,
+                System.currentTimeMillis());
+        notifyListeners();
+    }
+
+    /**
+     * Pops the most urgent shipment from our MinHeap-backed Priority Queue
+     * and dispatches it into IN_TRANSIT status.
+     */
+    public Shipment dispatchNextUrgent() {
+        Shipment urgent = priorityQueue.dequeueUrgent();
+        if (urgent == null) return null;
+        if (Shipment.STATUS_DELIVERED.equals(urgent.getStatus())) {
+            return dispatchNextUrgent();
+        }
+        dispatchQueue.removeById(urgent.getId());
+        urgent.setStatus(Shipment.STATUS_IN_TRANSIT);
+        urgent.setUpdatedAtMillis(System.currentTimeMillis());
+        dbHelper.upsertShipment(urgent);
+        shipmentHashMap.put(urgent.getId(), urgent);
+        avlTree.insert(urgent);
+        appendEventInternal(urgent.getId(), Shipment.STATUS_IN_TRANSIT, urgent.getOriginCode(),
+                &quot;Dispatched via Min-Heap Priority Queue (extractMin)&quot;, System.currentTimeMillis());
+        notifyListeners();
+        return urgent;
+    }
+
+    public void deleteShipment(String shipmentId) {
+        dbHelper.deleteShipment(shipmentId);
+        shipmentHashMap.remove(shipmentId);
+        avlTree.delete(shipmentId);
+        priorityQueue.removeById(shipmentId);
+        dispatchQueue.removeById(shipmentId);
+        historyMap.remove(shipmentId.toUpperCase());
+        notifyListeners();
+    }
+
+    public void addOrUpdateWarehouse(Warehouse w) {
+        dbHelper.upsertWarehouse(w);
+        reloadWarehousesAndGraphOnly();
+        notifyListeners();
+    }
+
+    public void addOrUpdateEdge(String fromCode, String toCode, double distanceKm,
+                                double travelHours, String trafficLevel) {
+        RouteEdge edge = new RouteEdge(0, fromCode.toUpperCase(), toCode.toUpperCase(),
+                distanceKm, travelHours, trafficLevel);
+        dbHelper.upsertEdge(edge);
+        reloadWarehousesAndGraphOnly();
+        notifyListeners();
+    }
+
+    public void addDriver(String name, String phone, String vehicleNo, String vehicleType, String city) {
+        String id = &quot;DRV-&quot; + (nextDriverSeq++);
+        Driver d = new Driver(id, name, phone, vehicleNo, vehicleType,
+                Driver.STATUS_AVAILABLE, city, 0);
+        dbHelper.upsertDriver(d);
+        drivers.clear();
+        drivers.addAll(dbHelper.getAllDrivers());
+        notifyListeners();
+    }
+
+    public void updateDriverStatus(Driver driver, String newStatus) {
+        driver.setStatus(newStatus);
+        dbHelper.upsertDriver(driver);
+        drivers.clear();
+        drivers.addAll(dbHelper.getAllDrivers());
+        notifyListeners();
+    }
+
+    public void addCustomer(String name, String email, String phone, String company, String city) {
+        String id = &quot;CUS-&quot; + (nextCustomerSeq++);
+        Customer c = new Customer(id, name, email, phone, company, city);
+        dbHelper.upsertCustomer(c);
+        customers.clear();
+        customers.addAll(dbHelper.getAllCustomers());
+        notifyListeners();
+    }
+
+    private void reloadWarehousesAndGraphOnly() {
+        warehouses.clear();
+        warehouses.addAll(dbHelper.getAllWarehouses());
+        routeEdges.clear();
+        routeEdges.addAll(dbHelper.getAllEdges());
+        graph.clear();
+        for (Warehouse w : warehouses) {
+            graph.addVertex(w.getCode());
+        }
+        for (RouteEdge e : routeEdges) {
+            graph.addUndirectedEdge(e.getFromCode(), e.getToCode(),
+                    e.getDistanceKm(), e.getTravelHours(), e.getTrafficLevel());
+        }
+    }
+
+    private void appendEventInternal(String shipmentId, String status, String location,
+                                     String note, long timestampMillis) {
+        ShipmentEvent ev = new ShipmentEvent(0, shipmentId.toUpperCase(), status, location, note, timestampMillis);
+        long rowId = dbHelper.insertEvent(ev);
+        ev.setId(rowId);
+        ShipmentHistoryLinkedList list = historyMap.get(shipmentId.toUpperCase());
+        if (list == null) {
+            list = new ShipmentHistoryLinkedList();
+            historyMap.put(shipmentId.toUpperCase(), list);
+        }
+        list.append(ev);
+    }
+
+    // ---- Dashboard Statistics ----
+    public int countByStatus(String status) {
+        int count = 0;
+        for (Shipment s : shipmentHashMap.getAllValues()) {
+            if (status.equals(s.getStatus())) count++;
+        }
+        return count;
+    }
+
+    public int countByPriority(int priority) {
+        int count = 0;
+        for (Shipment s : shipmentHashMap.getAllValues()) {
+            if (s.getPriority() == priority) count++;
+        }
+        return count;
+    }
+
+    public int countAvailableDrivers() {
+        int count = 0;
+        for (Driver d : drivers) {
+            if (Driver.STATUS_AVAILABLE.equals(d.getStatus())) count++;
+        }
+        return count;
+    }
+
+    public double getTotalDistanceKm() {
+        double sum = 0;
+        for (Shipment s : shipmentHashMap.getAllValues()) {
+            sum += s.getDistanceKm();
+        }
+        return sum;
+    }
+
+    public String buildCsvReport() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(&quot;ShipmentID,Customer,Origin,Destination,Route,DistanceKM,WeightKG,Priority,Status,Driver\n&quot;);
+        for (Shipment s : avlTree.inOrderTraversal()) {
+            sb.append(s.getId()).append(&quot;,&quot;)
+                    .append(escapeCsv(s.getCustomerName())).append(&quot;,&quot;)
+                    .append(s.getOriginCode()).append(&quot;,&quot;)
+                    .append(s.getDestinationCode()).append(&quot;,&quot;)
+                    .append(escapeCsv(s.getRoutePath())).append(&quot;,&quot;)
+                    .append(String.format(&quot;%.0f&quot;, s.getDistanceKm())).append(&quot;,&quot;)
+                    .append(String.format(&quot;%.1f&quot;, s.getWeightKg())).append(&quot;,&quot;)
+                    .append(s.getPriorityLabel()).append(&quot;,&quot;)
+                    .append(s.getStatus()).append(&quot;,&quot;)
+                    .append(escapeCsv(s.getDriverName()))
+                    .append(&quot;\n&quot;);
+        }
+        return sb.toString();
+    }
+
+    private String escapeCsv(String v) {
+        if (v == null) return &quot;&quot;;
+        if (v.contains(&quot;,&quot;) || v.contains(&quot;\&quot;&quot;)) {
+            return &quot;\&quot;&quot; + v.replace(&quot;\&quot;&quot;, &quot;\&quot;\&quot;&quot;) + &quot;\&quot;&quot;;
+        }
+        return v;
+    }
+
+    // ---- Realistic Initial Seed Data ----
+    private void seedDatabase() {
+        // 8 major Indian logistics hubs with clean normalized coordinates for graph display
+        dbHelper.upsertWarehouse(new Warehouse(&quot;DEL&quot;, &quot;North Central Hub&quot;, &quot;Delhi&quot;, 5000, 3920, &quot;Rajesh Sharma&quot;, &quot;+91-98110-10011&quot;, 0.45f, 0.14f));
+        dbHelper.upsertWarehouse(new Warehouse(&quot;JAI&quot;, &quot;Rajputana Depot&quot;, &quot;Jaipur&quot;, 2500, 1480, &quot;Priya Verma&quot;, &quot;+91-98290-20022&quot;, 0.31f, 0.27f));
+        dbHelper.upsertWarehouse(new Warehouse(&quot;AMD&quot;, &quot;Gujarat Gateway&quot;, &quot;Ahmedabad&quot;, 3600, 2610, &quot;Karan Patel&quot;, &quot;+91-98250-30033&quot;, 0.18f, 0.42f));
+        dbHelper.upsertWarehouse(new Warehouse(&quot;KOL&quot;, &quot;Eastern Port Hub&quot;, &quot;Kolkata&quot;, 4200, 3150, &quot;Ananya Bose&quot;, &quot;+91-98300-40044&quot;, 0.84f, 0.41f));
+        dbHelper.upsertWarehouse(new Warehouse(&quot;MUM&quot;, &quot;West Coast Terminal&quot;, &quot;Mumbai&quot;, 5500, 4480, &quot;Vikram Deshmukh&quot;, &quot;+91-98200-50055&quot;, 0.22f, 0.60f));
+        dbHelper.upsertWarehouse(new Warehouse(&quot;HYD&quot;, &quot;Deccan Freight Hub&quot;, &quot;Hyderabad&quot;, 3800, 2490, &quot;Suresh Reddy&quot;, &quot;+91-98490-60066&quot;, 0.50f, 0.65f));
+        dbHelper.upsertWarehouse(new Warehouse(&quot;BLR&quot;, &quot;Silicon Valley Hub&quot;, &quot;Bengaluru&quot;, 4500, 3420, &quot;Meera Nair&quot;, &quot;+91-98450-70077&quot;, 0.39f, 0.85f));
+        dbHelper.upsertWarehouse(new Warehouse(&quot;CHN&quot;, &quot;Coromandel Port&quot;, &quot;Chennai&quot;, 4000, 2900, &quot;Arjun Iyer&quot;, &quot;+91-98400-80088&quot;, 0.63f, 0.83f));
+
+        // Highway network edges (undirected)
+        dbHelper.upsertEdge(new RouteEdge(0, &quot;DEL&quot;, &quot;JAI&quot;, 280, 5.0, &quot;LOW&quot;));
+        dbHelper.upsertEdge(new RouteEdge(0, &quot;DEL&quot;, &quot;KOL&quot;, 1530, 24.0, &quot;HIGH&quot;));
+        dbHelper.upsertEdge(new RouteEdge(0, &quot;DEL&quot;, &quot;HYD&quot;, 1570, 25.0, &quot;MODERATE&quot;));
+        dbHelper.upsertEdge(new RouteEdge(0, &quot;JAI&quot;, &quot;AMD&quot;, 670, 11.0, &quot;LOW&quot;));
+        dbHelper.upsertEdge(new RouteEdge(0, &quot;AMD&quot;, &quot;MUM&quot;, 525, 9.0, &quot;MODERATE&quot;));
+        dbHelper.upsertEdge(new RouteEdge(0, &quot;MUM&quot;, &quot;HYD&quot;, 710, 12.5, &quot;HIGH&quot;));
+        dbHelper.upsertEdge(new RouteEdge(0, &quot;MUM&quot;, &quot;BLR&quot;, 985, 16.5, &quot;MODERATE&quot;));
+        dbHelper.upsertEdge(new RouteEdge(0, &quot;HYD&quot;, &quot;KOL&quot;, 1490, 23.5, &quot;LOW&quot;));
+        dbHelper.upsertEdge(new RouteEdge(0, &quot;HYD&quot;, &quot;BLR&quot;, 570, 9.5, &quot;LOW&quot;));
+        dbHelper.upsertEdge(new RouteEdge(0, &quot;HYD&quot;, &quot;CHN&quot;, 630, 10.5, &quot;MODERATE&quot;));
+        dbHelper.upsertEdge(new RouteEdge(0, &quot;BLR&quot;, &quot;CHN&quot;, 345, 6.0, &quot;MODERATE&quot;));
+        dbHelper.upsertEdge(new RouteEdge(0, &quot;KOL&quot;, &quot;CHN&quot;, 1670, 27.0, &quot;LOW&quot;));
+
+        // Drivers
+        dbHelper.upsertDriver(new Driver(&quot;DRV-101&quot;, &quot;Rohan Kulkarni&quot;, &quot;+91-98100-11111&quot;, &quot;MH-12-TR-4421&quot;, &quot;Heavy Truck&quot;, Driver.STATUS_ON_DELIVERY, &quot;MUM&quot;, 48));
+        dbHelper.upsertDriver(new Driver(&quot;DRV-102&quot;, &quot;Amit Singh&quot;, &quot;+91-98100-22222&quot;, &quot;DL-01-LG-7890&quot;, &quot;Express Van&quot;, Driver.STATUS_ON_DELIVERY, &quot;DEL&quot;, 62));
+        dbHelper.upsertDriver(new Driver(&quot;DRV-103&quot;, &quot;Deepak Rao&quot;, &quot;+91-98100-33333&quot;, &quot;KA-05-FR-3102&quot;, &quot;Reefer Truck&quot;, Driver.STATUS_AVAILABLE, &quot;BLR&quot;, 39));
+        dbHelper.upsertDriver(new Driver(&quot;DRV-104&quot;, &quot;Farhan Khan&quot;, &quot;+91-98100-44444&quot;, &quot;TS-09-HL-5588&quot;, &quot;Container&quot;, Driver.STATUS_ON_DELIVERY, &quot;HYD&quot;, 54));
+        dbHelper.upsertDriver(new Driver(&quot;DRV-105&quot;, &quot;Santosh Kumar&quot;, &quot;+91-98100-55555&quot;, &quot;WB-02-CM-9012&quot;, &quot;Cargo Van&quot;, Driver.STATUS_AVAILABLE, &quot;KOL&quot;, 27));
+        dbHelper.upsertDriver(new Driver(&quot;DRV-106&quot;, &quot;Nikhil Joshi&quot;, &quot;+91-98100-66666&quot;, &quot;GJ-01-EX-2244&quot;, &quot;Heavy Truck&quot;, Driver.STATUS_OFF_DUTY, &quot;AMD&quot;, 71));
+
+        // Customers
+        dbHelper.upsertCustomer(new Customer(&quot;CUS-201&quot;, &quot;Aarav Mehta&quot;, &quot;aarav@medcore.in&quot;, &quot;+91-99001-11223&quot;, &quot;MedCore Pharma&quot;, &quot;Mumbai&quot;));
+        dbHelper.upsertCustomer(new Customer(&quot;CUS-202&quot;, &quot;Sneha Kapoor&quot;, &quot;sneha@novatech.in&quot;, &quot;+91-99002-22334&quot;, &quot;NovaTech Electronics&quot;, &quot;Bengaluru&quot;));
+        dbHelper.upsertCustomer(new Customer(&quot;CUS-203&quot;, &quot;Ritu Agarwal&quot;, &quot;ritu@freshkart.in&quot;, &quot;+91-99003-33445&quot;, &quot;FreshKart Retail&quot;, &quot;Delhi&quot;));
+        dbHelper.upsertCustomer(new Customer(&quot;CUS-204&quot;, &quot;Siddharth Jain&quot;, &quot;sid@bharatsteels.in&quot;, &quot;+91-99004-44556&quot;, &quot;Bharat Steels&quot;, &quot;Ahmedabad&quot;));
+        dbHelper.upsertCustomer(new Customer(&quot;CUS-205&quot;, &quot;Kavya Menon&quot;, &quot;kavya@apexauto.in&quot;, &quot;+91-99005-55667&quot;, &quot;Apex Auto Parts&quot;, &quot;Chennai&quot;));
+        dbHelper.upsertCustomer(new Customer(&quot;CUS-206&quot;, &quot;Manish Tiwari&quot;, &quot;manish@eastbay.in&quot;, &quot;+91-99006-66778&quot;, &quot;EastBay Exports&quot;, &quot;Kolkata&quot;));
+
+        // Temporary graph for computing real Dijkstra routes during seed
+        WeightedGraph temp = new WeightedGraph();
+        for (RouteEdge e : dbHelper.getAllEdges()) {
+            temp.addUndirectedEdge(e.getFromCode(), e.getToCode(), e.getDistanceKm(), e.getTravelHours(), e.getTrafficLevel());
+        }
+
+        long now = System.currentTimeMillis();
+        long hr = 3600_000L;
+
+        seedShipment(temp, &quot;SHP-1001&quot;, &quot;CUS-201&quot;, &quot;Aarav Mehta&quot;, &quot;MUM&quot;, &quot;BLR&quot;, Shipment.STATUS_IN_TRANSIT, Shipment.PRIORITY_CRITICAL, 420.5, &quot;DRV-101&quot;, &quot;Rohan Kulkarni&quot;, &quot;Cold-chain vaccines&quot;, now + 8 * hr, now - 14 * hr);
+        seedShipment(temp, &quot;SHP-1002&quot;, &quot;CUS-202&quot;, &quot;Sneha Kapoor&quot;, &quot;DEL&quot;, &quot;CHN&quot;, Shipment.STATUS_SCHEDULED, Shipment.PRIORITY_HIGH, 880.0, &quot;DRV-102&quot;, &quot;Amit Singh&quot;, &quot;Server rack hardware&quot;, now + 26 * hr, now - 10 * hr);
+        seedShipment(temp, &quot;SHP-1003&quot;, &quot;CUS-203&quot;, &quot;Ritu Agarwal&quot;, &quot;JAI&quot;, &quot;MUM&quot;, Shipment.STATUS_PENDING, Shipment.PRIORITY_CRITICAL, 310.0, null, &quot;Unassigned&quot;, &quot;Urgent perishables&quot;, now + 6 * hr, now - 3 * hr);
+        seedShipment(temp, &quot;SHP-1004&quot;, &quot;CUS-204&quot;, &quot;Siddharth Jain&quot;, &quot;AMD&quot;, &quot;KOL&quot;, Shipment.STATUS_IN_TRANSIT, Shipment.PRIORITY_MEDIUM, 1450.0, &quot;DRV-104&quot;, &quot;Farhan Khan&quot;, &quot;Industrial steel coils&quot;, now + 48 * hr, now - 20 * hr);
+        seedShipment(temp, &quot;SHP-1005&quot;, &quot;CUS-205&quot;, &quot;Kavya Menon&quot;, &quot;CHN&quot;, &quot;DEL&quot;, Shipment.STATUS_DELIVERED, Shipment.PRIORITY_HIGH, 610.0, &quot;DRV-103&quot;, &quot;Deepak Rao&quot;, &quot;Automotive ECU kits&quot;, now - 4 * hr, now - 48 * hr);
+        seedShipment(temp, &quot;SHP-1006&quot;, &quot;CUS-206&quot;, &quot;Manish Tiwari&quot;, &quot;KOL&quot;, &quot;BLR&quot;, Shipment.STATUS_OUT_FOR_DELIVERY, Shipment.PRIORITY_HIGH, 290.5, &quot;DRV-105&quot;, &quot;Santosh Kumar&quot;, &quot;Export textiles&quot;, now + 3 * hr, now - 30 * hr);
+        seedShipment(temp, &quot;SHP-1007&quot;, &quot;CUS-201&quot;, &quot;Aarav Mehta&quot;, &quot;HYD&quot;, &quot;MUM&quot;, Shipment.STATUS_DELIVERED, Shipment.PRIORITY_LOW, 185.0, &quot;DRV-101&quot;, &quot;Rohan Kulkarni&quot;, &quot;Surgical disposables&quot;, now - 12 * hr, now - 54 * hr);
+        seedShipment(temp, &quot;SHP-1008&quot;, &quot;CUS-202&quot;, &quot;Sneha Kapoor&quot;, &quot;BLR&quot;, &quot;JAI&quot;, Shipment.STATUS_PENDING, Shipment.PRIORITY_HIGH, 540.0, null, &quot;Unassigned&quot;, &quot;IoT sensor modules&quot;, now + 18 * hr, now - 2 * hr);
+        seedShipment(temp, &quot;SHP-1009&quot;, &quot;CUS-204&quot;, &quot;Siddharth Jain&quot;, &quot;DEL&quot;, &quot;AMD&quot;, Shipment.STATUS_SCHEDULED, Shipment.PRIORITY_LOW, 760.0, &quot;DRV-102&quot;, &quot;Amit Singh&quot;, &quot;Packaging machinery&quot;, now + 60 * hr, now - 6 * hr);
+        seedShipment(temp, &quot;SHP-1010&quot;, &quot;CUS-205&quot;, &quot;Kavya Menon&quot;, &quot;MUM&quot;, &quot;CHN&quot;, Shipment.STATUS_DELIVERED, Shipment.PRIORITY_MEDIUM, 495.0, &quot;DRV-104&quot;, &quot;Farhan Khan&quot;, &quot;Precision bearings&quot;, now - 18 * hr, now - 72 * hr);
+    }
+
+    private void seedShipment(WeightedGraph g, String id, String custId, String custName,
+                              String origin, String dest, String status, int priority,
+                              double weight, String driverId, String driverName,
+                              String desc, long deadline, long createdAt) {
+        WeightedGraph.RouteResult r = g.dijkstra(origin, dest);
+        String routeStr = r.found ? r.getPathString() : origin + &quot; -&gt; &quot; + dest;
+        double dist = r.found ? r.totalDistanceKm : 0;
+        long updated = createdAt + 3600_000L * 4;
+        dbHelper.upsertShipment(new Shipment(id, custId, custName, origin, dest, status, priority,
+                weight, dist, routeStr, driverId, driverName, desc, deadline, createdAt, updated));
+
+        dbHelper.insertEvent(new ShipmentEvent(0, id, Shipment.STATUS_PENDING, origin,
+                &quot;Order registered. Dijkstra route: &quot; + routeStr, createdAt));
+        if (!Shipment.STATUS_PENDING.equals(status)) {
+            dbHelper.insertEvent(new ShipmentEvent(0, id, Shipment.STATUS_SCHEDULED, origin,
+                    &quot;Assigned to &quot; + driverName + &quot; and queued for dispatch&quot;, createdAt + 7200_000L));
+        }
+        if (Shipment.STATUS_IN_TRANSIT.equals(status)
+                || Shipment.STATUS_OUT_FOR_DELIVERY.equals(status)
+                || Shipment.STATUS_DELIVERED.equals(status)) {
+            String mid = (r.path.size() &gt;= 3) ? r.path.get(1) : origin;
+            dbHelper.insertEvent(new ShipmentEvent(0, id, Shipment.STATUS_IN_TRANSIT, mid,
+                    &quot;Departed hub and cleared transit checkpoint&quot;, createdAt + 14400_000L));
+        }
+        if (Shipment.STATUS_OUT_FOR_DELIVERY.equals(status) || Shipment.STATUS_DELIVERED.equals(status)) {
+            dbHelper.insertEvent(new ShipmentEvent(0, id, Shipment.STATUS_OUT_FOR_DELIVERY, dest,
+                    &quot;Arrived at destination hub for last-mile delivery&quot;, createdAt + 28800_000L));
+        }
+        if (Shipment.STATUS_DELIVERED.equals(status)) {
+            dbHelper.insertEvent(new ShipmentEvent(0, id, Shipment.STATUS_DELIVERED, dest,
+                    &quot;Delivered and signed by recipient&quot;, createdAt + 36000_000L));
+        }
+    }
+}
+</code></pre>
+</section><section class="code-block page-break">
+  <h3>10. MySQL Reference Schema</h3>
+  <p class="subtitle">database/smart_logistics_mysql.sql — Relational schema for MySQL Workbench</p>
+  <pre><code>-- Smart Logistics Management System - Reference MySQL Schema
+-- Note: The Android Studio app uses a mirroring local SQLite database
+-- (smart_logistics.db) so it runs offline out of the box on any emulator/device.
+
+CREATE DATABASE IF NOT EXISTS smart_logistics;
+USE smart_logistics;
+
+CREATE TABLE warehouses (
+    code VARCHAR(10) PRIMARY KEY,
+    name VARCHAR(120) NOT NULL,
+    city VARCHAR(80) NOT NULL,
+    capacity INT NOT NULL,
+    used_stock INT NOT NULL DEFAULT 0,
+    manager_name VARCHAR(100),
+    phone VARCHAR(30),
+    map_x FLOAT NOT NULL,
+    map_y FLOAT NOT NULL
+);
+
+CREATE TABLE route_edges (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    from_code VARCHAR(10) NOT NULL,
+    to_code VARCHAR(10) NOT NULL,
+    distance_km DOUBLE NOT NULL,
+    travel_hours DOUBLE NOT NULL,
+    traffic_level ENUM(&#39;LOW&#39;, &#39;MODERATE&#39;, &#39;HIGH&#39;) NOT NULL DEFAULT &#39;MODERATE&#39;,
+    FOREIGN KEY (from_code) REFERENCES warehouses(code),
+    FOREIGN KEY (to_code) REFERENCES warehouses(code)
+);
+
+CREATE TABLE drivers (
+    id VARCHAR(20) PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    phone VARCHAR(30),
+    vehicle_number VARCHAR(30),
+    vehicle_type VARCHAR(50),
+    status ENUM(&#39;AVAILABLE&#39;, &#39;ON_DELIVERY&#39;, &#39;OFF_DUTY&#39;) NOT NULL DEFAULT &#39;AVAILABLE&#39;,
+    current_city VARCHAR(10),
+    completed_deliveries INT NOT NULL DEFAULT 0
+);
+
+CREATE TABLE customers (
+    id VARCHAR(20) PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(120),
+    phone VARCHAR(30),
+    company VARCHAR(120),
+    city VARCHAR(80)
+);
+
+CREATE TABLE shipments (
+    id VARCHAR(20) PRIMARY KEY,
+    customer_id VARCHAR(20),
+    customer_name VARCHAR(100),
+    origin_code VARCHAR(10) NOT NULL,
+    destination_code VARCHAR(10) NOT NULL,
+    status ENUM(&#39;PENDING&#39;, &#39;SCHEDULED&#39;, &#39;IN_TRANSIT&#39;, &#39;OUT_FOR_DELIVERY&#39;, &#39;DELIVERED&#39;) NOT NULL DEFAULT &#39;PENDING&#39;,
+    priority TINYINT NOT NULL COMMENT &#39;1=CRITICAL, 2=HIGH, 3=MEDIUM, 4=LOW&#39;,
+    weight_kg DOUBLE NOT NULL,
+    distance_km DOUBLE NOT NULL,
+    route_path VARCHAR(255),
+    driver_id VARCHAR(20),
+    driver_name VARCHAR(100),
+    description VARCHAR(255),
+    deadline_millis BIGINT NOT NULL,
+    created_at_millis BIGINT NOT NULL,
+    updated_at_millis BIGINT NOT NULL,
+    FOREIGN KEY (customer_id) REFERENCES customers(id),
+    FOREIGN KEY (origin_code) REFERENCES warehouses(code),
+    FOREIGN KEY (destination_code) REFERENCES warehouses(code),
+    FOREIGN KEY (driver_id) REFERENCES drivers(id)
+);
+select * from shipments;
+
+CREATE TABLE shipment_events (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    shipment_id VARCHAR(20) NOT NULL,
+    status VARCHAR(40) NOT NULL,
+    location VARCHAR(10) NOT NULL,
+    note TEXT,
+    timestamp_millis BIGINT NOT NULL,
+    FOREIGN KEY (shipment_id) REFERENCES shipments(id) ON DELETE CASCADE
+);
+select * from shipment_events;
+
+
+-- Sample seed hubs
+INSERT INTO warehouses VALUES
+(&#39;DEL&#39;, &#39;North Central Hub&#39;, &#39;Delhi&#39;, 5000, 3920, &#39;Rajesh Sharma&#39;, &#39;+91-98110-10011&#39;, 0.45, 0.14),
+(&#39;JAI&#39;, &#39;Rajputana Depot&#39;, &#39;Jaipur&#39;, 2500, 1480, &#39;Priya Verma&#39;, &#39;+91-98290-20022&#39;, 0.31, 0.27),
+(&#39;AMD&#39;, &#39;Gujarat Gateway&#39;, &#39;Ahmedabad&#39;, 3600, 2610, &#39;Karan Patel&#39;, &#39;+91-98250-30033&#39;, 0.18, 0.42),
+(&#39;KOL&#39;, &#39;Eastern Port Hub&#39;, &#39;Kolkata&#39;, 4200, 3150, &#39;Ananya Bose&#39;, &#39;+91-98300-40044&#39;, 0.84, 0.41),
+(&#39;MUM&#39;, &#39;West Coast Terminal&#39;, &#39;Mumbai&#39;, 5500, 4480, &#39;Vikram Deshmukh&#39;, &#39;+91-98200-50055&#39;, 0.22, 0.60),
+(&#39;HYD&#39;, &#39;Deccan Freight Hub&#39;, &#39;Hyderabad&#39;, 3800, 2490, &#39;Suresh Reddy&#39;, &#39;+91-98490-60066&#39;, 0.50, 0.65),
+(&#39;BLR&#39;, &#39;Silicon Valley Hub&#39;, &#39;Bengaluru&#39;, 4500, 3420, &#39;Meera Nair&#39;, &#39;+91-98450-70077&#39;, 0.39, 0.85),
+(&#39;CHN&#39;, &#39;Coromandel Port&#39;, &#39;Chennai&#39;, 4000, 2900, &#39;Arjun Iyer&#39;, &#39;+91-98400-80088&#39;, 0.63, 0.83);
+</code></pre>
+</section><section class="code-block page-break">
+  <h3>11. Main Activity &amp; Navigation</h3>
+  <p class="subtitle">MainActivity.java — Material 3 Bottom Navigation host switching between 5 core modules</p>
+  <pre><code>package com.smartlogistics;
+
+import android.os.Bundle;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
+
+import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.smartlogistics.ui.DashboardFragment;
+import com.smartlogistics.ui.MoreFragment;
+import com.smartlogistics.ui.RoutesFragment;
+import com.smartlogistics.ui.ShipmentsFragment;
+import com.smartlogistics.ui.TrackingFragment;
+
+public class MainActivity extends AppCompatActivity {
+
+    private BottomNavigationView bottomNav;
+    private MaterialToolbar topToolbar;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        topToolbar = findViewById(R.id.topToolbar);
+        bottomNav = findViewById(R.id.bottomNav);
+
+        bottomNav.setOnItemSelectedListener(item -&gt; {
+            int id = item.getItemId();
+            if (id == R.id.nav_dashboard) {
+                topToolbar.setTitle(&quot;Smart Logistics&quot;);
+                topToolbar.setSubtitle(&quot;Command Center &#183; Live Analytics&quot;);
+                showFragment(new DashboardFragment());
+                return true;
+            } else if (id == R.id.nav_shipments) {
+                topToolbar.setTitle(&quot;Shipments&quot;);
+                topToolbar.setSubtitle(&quot;HashMap O(1) &#183; AVL Tree Sorted&quot;);
+                showFragment(new ShipmentsFragment());
+                return true;
+            } else if (id == R.id.nav_routes) {
+                topToolbar.setTitle(&quot;Route Optimization&quot;);
+                topToolbar.setSubtitle(&quot;Weighted Graph &#183; Dijkstra&#39;s Algorithm&quot;);
+                showFragment(new RoutesFragment());
+                return true;
+            } else if (id == R.id.nav_tracking) {
+                topToolbar.setTitle(&quot;Shipment Tracking&quot;);
+                topToolbar.setSubtitle(&quot;HashMap Lookup &#183; Linked List History&quot;);
+                showFragment(new TrackingFragment());
+                return true;
+            } else if (id == R.id.nav_more) {
+                topToolbar.setTitle(&quot;Operations &amp; ADS Lab&quot;);
+                topToolbar.setSubtitle(&quot;Heap &#183; Warehouses &#183; Drivers &#183; Reports&quot;);
+                showFragment(new MoreFragment());
+                return true;
+            }
+            return false;
+        });
+
+        if (savedInstanceState == null) {
+            bottomNav.setSelectedItemId(R.id.nav_dashboard);
+        }
+    }
+
+    public void openTrackingForShipment(String shipmentId) {
+        bottomNav.getMenu().findItem(R.id.nav_tracking).setChecked(true);
+        topToolbar.setTitle(&quot;Shipment Tracking&quot;);
+        topToolbar.setSubtitle(&quot;HashMap Lookup &#183; Linked List History&quot;);
+        TrackingFragment f = TrackingFragment.newInstance(shipmentId);
+        showFragment(f);
+    }
+
+    private void showFragment(Fragment fragment) {
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.fragmentContainer, fragment)
+                .commit();
+    }
+}
+</code></pre>
+</section><section class="code-block page-break">
+  <h3>12. Dashboard Fragment</h3>
+  <p class="subtitle">ui/DashboardFragment.java — KPI cards, Bar/Donut charts, telemetry, and next urgent preview</p>
+  <pre><code>package com.smartlogistics.ui;
+
+import android.graphics.Color;
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+
+import com.smartlogistics.MainActivity;
+import com.smartlogistics.R;
+import com.smartlogistics.data.LogisticsRepository;
+import com.smartlogistics.model.Shipment;
+import com.smartlogistics.ui.view.BarChartView;
+import com.smartlogistics.ui.view.DonutChartView;
+import com.smartlogistics.util.FormatUtils;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+public class DashboardFragment extends Fragment implements LogisticsRepository.DataChangeListener {
+
+    private LogisticsRepository repo;
+    private TextView kpiTotal, kpiTransit, kpiDelivered, kpiUrgent, kpiDistance, kpiDrivers, tvDsTelemetry;
+    private BarChartView chartStatus;
+    private DonutChartView chartPriority;
+    private LinearLayout recentContainer;
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
+        View v = inflater.inflate(R.layout.fragment_dashboard, container, false);
+        repo = LogisticsRepository.getInstance(requireContext());
+
+        kpiTotal = v.findViewById(R.id.kpiTotal);
+        kpiTransit = v.findViewById(R.id.kpiTransit);
+        kpiDelivered = v.findViewById(R.id.kpiDelivered);
+        kpiUrgent = v.findViewById(R.id.kpiUrgent);
+        kpiDistance = v.findViewById(R.id.kpiDistance);
+        kpiDrivers = v.findViewById(R.id.kpiDrivers);
+        tvDsTelemetry = v.findViewById(R.id.tvDsTelemetry);
+        chartStatus = v.findViewById(R.id.chartStatus);
+        chartPriority = v.findViewById(R.id.chartPriority);
+        recentContainer = v.findViewById(R.id.recentShipmentsContainer);
+
+        v.findViewById(R.id.btnQuickCreate).setOnClickListener(view -&gt;
+                UiHelpers.showCreateShipmentDialog(requireContext(), repo));
+
+        v.findViewById(R.id.btnQuickDispatch).setOnClickListener(view -&gt; {
+            Shipment popped = repo.dispatchNextUrgent();
+            if (popped != null) {
+                Toast.makeText(requireContext(),
+                        &quot;Dispatched urgent &quot; + popped.getId() + &quot; (&quot; + popped.getPriorityLabel() + &quot;)&quot;,
+                        Toast.LENGTH_LONG).show();
+            } else {
+                Toast.makeText(requireContext(), &quot;No pending shipments in Min-Heap&quot;, Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        bindDashboard();
+        return v;
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        repo.addListener(this);
+        bindDashboard();
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        repo.removeListener(this);
+    }
+
+    @Override
+    public void onDataChanged() {
+        if (isAdded()) bindDashboard();
+    }
+
+    private void bindDashboard() {
+        int total = repo.getShipmentHashMap().size();
+        int pending = repo.countByStatus(Shipment.STATUS_PENDING);
+        int scheduled = repo.countByStatus(Shipment.STATUS_SCHEDULED);
+        int transit = repo.countByStatus(Shipment.STATUS_IN_TRANSIT);
+        int out = repo.countByStatus(Shipment.STATUS_OUT_FOR_DELIVERY);
+        int delivered = repo.countByStatus(Shipment.STATUS_DELIVERED);
+        int urgentCount = repo.getPriorityQueue().size();
+
+        kpiTotal.setText(String.valueOf(total));
+        kpiTransit.setText(String.valueOf(transit + out));
+        kpiDelivered.setText(String.valueOf(delivered));
+        kpiUrgent.setText(String.valueOf(urgentCount));
+        kpiDistance.setText(FormatUtils.formatDistance(repo.getTotalDistanceKm()) + &quot; total&quot;);
+        kpiDrivers.setText(repo.countAvailableDrivers() + &quot; drivers free&quot;);
+
+        // Status Bar Chart
+        List&lt;BarChartView.BarEntry&gt; bars = new ArrayList&lt;&gt;();
+        bars.add(new BarChartView.BarEntry(&quot;Pending&quot;, pending, Color.parseColor(&quot;#DC2626&quot;)));
+        bars.add(new BarChartView.BarEntry(&quot;Sched.&quot;, scheduled, Color.parseColor(&quot;#D97706&quot;)));
+        bars.add(new BarChartView.BarEntry(&quot;Transit&quot;, transit, Color.parseColor(&quot;#2563EB&quot;)));
+        bars.add(new BarChartView.BarEntry(&quot;Out&quot;, out, Color.parseColor(&quot;#7C3AED&quot;)));
+        bars.add(new BarChartView.BarEntry(&quot;Done&quot;, delivered, Color.parseColor(&quot;#059669&quot;)));
+        chartStatus.setData(bars, &quot;&quot;);
+
+        // Priority Donut Chart
+        List&lt;DonutChartView.Slice&gt; slices = new ArrayList&lt;&gt;();
+        slices.add(new DonutChartView.Slice(&quot;Critical P1&quot;, repo.countByPriority(1), Color.parseColor(&quot;#DC2626&quot;)));
+        slices.add(new DonutChartView.Slice(&quot;High P2&quot;, repo.countByPriority(2), Color.parseColor(&quot;#EA580C&quot;)));
+        slices.add(new DonutChartView.Slice(&quot;Medium P3&quot;, repo.countByPriority(3), Color.parseColor(&quot;#2563EB&quot;)));
+        slices.add(new DonutChartView.Slice(&quot;Low P4&quot;, repo.countByPriority(4), Color.parseColor(&quot;#059669&quot;)));
+        chartPriority.setData(slices, String.valueOf(total), &quot;Shipments&quot;);
+
+        // Live DS Telemetry
+        String telemetry = String.format(Locale.getDefault(),
+                &quot;• Graph (Dijkstra): %d hubs, %d highway edges\n&quot; +
+                &quot;• HashMap: %d/%d buckets used, load=%.2f, collisions=%d\n&quot; +
+                &quot;• AVL Tree: %d sorted nodes, height=%d, rotations=%d\n&quot; +
+                &quot;• Min-Heap PQ: %d active, sift ops=%d\n&quot; +
+                &quot;• FIFO Dispatch Queue: %d awaiting dispatch&quot;,
+                repo.getGraph().getVertexCount(),
+                repo.getGraph().getEdgeCount(),
+                repo.getShipmentHashMap().getOccupiedBuckets(),
+                repo.getShipmentHashMap().getCapacity(),
+                repo.getShipmentHashMap().getLoadFactor(),
+                repo.getShipmentHashMap().getCollisions(),
+                repo.getAvlTree().size(),
+                repo.getAvlTree().getHeight(),
+                repo.getAvlTree().getRotationLog().size(),
+                repo.getPriorityQueue().size(),
+                repo.getPriorityQueue().getTotalSiftOps(),
+                repo.getDispatchQueue().size()
+        );
+        tvDsTelemetry.setText(telemetry);
+
+        // Next 3 urgent shipments from Min-Heap
+        recentContainer.removeAllViews();
+        LayoutInflater inflater = LayoutInflater.from(requireContext());
+        List&lt;Shipment&gt; topUrgent = repo.getPriorityQueue().getPrioritizedList();
+        int limit = Math.min(3, topUrgent.size());
+        if (limit == 0) {
+            TextView tv = new TextView(requireContext());
+            tv.setText(&quot;All shipments delivered!&quot;);
+            tv.setPadding(8, 12, 8, 12);
+            recentContainer.addView(tv);
+        } else {
+            for (int i = 0; i &lt; limit; i++) {
+                Shipment s = topUrgent.get(i);
+                View card = UiHelpers.inflateShipmentCard(inflater, s,
+                        v -&gt; UiHelpers.showShipmentActionsDialog(requireContext(), repo, s, id -&gt; {
+                            if (getActivity() instanceof MainActivity) {
+                                ((MainActivity) getActivity()).openTrackingForShipment(id);
+                            }
+                        }));
+                recentContainer.addView(card);
+            }
+        }
+    }
+}
+</code></pre>
+</section><section class="code-block page-break">
+  <h3>13. Shipments Fragment</h3>
+  <p class="subtitle">ui/ShipmentsFragment.java — Fast HashMap O(1) lookup, AVL/Min-Heap sort views, and status filters</p>
+  <pre><code>package com.smartlogistics.ui;
+
+import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+
+import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.textfield.TextInputEditText;
+import com.smartlogistics.MainActivity;
+import com.smartlogistics.R;
+import com.smartlogistics.data.LogisticsRepository;
+import com.smartlogistics.ds.ShipmentHashMap;
+import com.smartlogistics.model.Shipment;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+public class ShipmentsFragment extends Fragment implements LogisticsRepository.DataChangeListener {
+
+    private LogisticsRepository repo;
+    private TextInputEditText etSearch;
+    private TextView tvLookupStats;
+    private ChipGroup chipGroup;
+    private LinearLayout listContainer;
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
+        View v = inflater.inflate(R.layout.fragment_shipments, container, false);
+        repo = LogisticsRepository.getInstance(requireContext());
+
+        etSearch = v.findViewById(R.id.etSearchShipment);
+        tvLookupStats = v.findViewById(R.id.tvLookupStats);
+        chipGroup = v.findViewById(R.id.chipGroupFilters);
+        listContainer = v.findViewById(R.id.shipmentListContainer);
+
+        v.findViewById(R.id.fabAddShipment).setOnClickListener(view -&gt;
+                UiHelpers.showCreateShipmentDialog(requireContext(), repo));
+
+        v.findViewById(R.id.btnHashLookup).setOnClickListener(view -&gt; runExactHashLookup());
+
+        chipGroup.setOnCheckedStateChangeListener((group, checkedIds) -&gt; renderList());
+
+        etSearch.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                renderList();
+            }
+            @Override public void afterTextChanged(Editable s) {}
+        });
+
+        renderList();
+        return v;
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        repo.addListener(this);
+        renderList();
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        repo.removeListener(this);
+    }
+
+    @Override
+    public void onDataChanged() {
+        if (isAdded()) renderList();
+    }
+
+    private void runExactHashLookup() {
+        String query = etSearch.getText() == null ? &quot;&quot; : etSearch.getText().toString().trim().toUpperCase();
+        if (query.isEmpty()) {
+            tvLookupStats.setText(&quot;Enter a shipment ID (e.g. SHP-1001) for O(1) HashMap lookup.&quot;);
+            return;
+        }
+        ShipmentHashMap.LookupResult res = repo.findShipmentFast(query);
+        listContainer.removeAllViews();
+        LayoutInflater inflater = LayoutInflater.from(requireContext());
+        if (res.shipment != null) {
+            tvLookupStats.setText(String.format(Locale.getDefault(),
+                    &quot;FOUND via HashMap: bucket[%d], chain steps=%d, time=%d &#181;s (avg O(1))&quot;,
+                    res.bucketIndex, res.steps, res.elapsedMicros));
+            listContainer.addView(UiHelpers.inflateShipmentCard(inflater, res.shipment,
+                    view -&gt; openActions(res.shipment)));
+        } else {
+            tvLookupStats.setText(String.format(Locale.getDefault(),
+                    &quot;NOT FOUND in HashMap bucket[%d] (%d steps, %d &#181;s)&quot;,
+                    res.bucketIndex, res.steps, res.elapsedMicros));
+            renderEmpty(&quot;No shipment with exact ID: &quot; + query);
+        }
+    }
+
+    private void renderList() {
+        String q = etSearch.getText() == null ? &quot;&quot; : etSearch.getText().toString().trim().toLowerCase(Locale.getDefault());
+        int checkedId = chipGroup.getCheckedChipId();
+
+        List&lt;Shipment&gt; source;
+        if (checkedId == R.id.chipPriority) {
+            source = repo.getPriorityQueue().getPrioritizedList();
+            tvLookupStats.setText(&quot;Ordering: Min-Heap Priority Queue (&quot; + source.size() + &quot; active)&quot;);
+        } else {
+            source = repo.getAllShipmentsSortedByAvl();
+            tvLookupStats.setText(&quot;Ordering: AVL Tree In-Order (&quot; + source.size() + &quot; nodes, height=&quot;
+                    + repo.getAvlTree().getHeight() + &quot;)&quot;);
+        }
+
+        List&lt;Shipment&gt; filtered = new ArrayList&lt;&gt;();
+        for (Shipment s : source) {
+            if (checkedId == R.id.chipPending &amp;&amp; !Shipment.STATUS_PENDING.equals(s.getStatus())) continue;
+            if (checkedId == R.id.chipTransit &amp;&amp; !Shipment.STATUS_IN_TRANSIT.equals(s.getStatus())
+                    &amp;&amp; !Shipment.STATUS_OUT_FOR_DELIVERY.equals(s.getStatus())) continue;
+            if (checkedId == R.id.chipDelivered &amp;&amp; !Shipment.STATUS_DELIVERED.equals(s.getStatus())) continue;
+
+            if (!q.isEmpty()) {
+                boolean match = s.getId().toLowerCase(Locale.getDefault()).contains(q)
+                        || s.getCustomerName().toLowerCase(Locale.getDefault()).contains(q)
+                        || s.getOriginCode().toLowerCase(Locale.getDefault()).contains(q)
+                        || s.getDestinationCode().toLowerCase(Locale.getDefault()).contains(q)
+                        || s.getRoutePath().toLowerCase(Locale.getDefault()).contains(q);
+                if (!match) continue;
+            }
+            filtered.add(s);
+        }
+
+        listContainer.removeAllViews();
+        if (filtered.isEmpty()) {
+            renderEmpty(&quot;No shipments match your filter.&quot;);
+            return;
+        }
+        LayoutInflater inflater = LayoutInflater.from(requireContext());
+        for (Shipment s : filtered) {
+            listContainer.addView(UiHelpers.inflateShipmentCard(inflater, s,
+                    view -&gt; openActions(s)));
+        }
+    }
+
+    private void openActions(Shipment s) {
+        UiHelpers.showShipmentActionsDialog(requireContext(), repo, s, id -&gt; {
+            if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).openTrackingForShipment(id);
+            }
+        });
+    }
+
+    private void renderEmpty(String msg) {
+        TextView tv = new TextView(requireContext());
+        tv.setText(msg);
+        tv.setPadding(24, 48, 24, 48);
+        tv.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+        listContainer.addView(tv);
+    }
+}
+</code></pre>
+</section><section class="code-block page-break">
+  <h3>14. Routes Fragment (Dijkstra)</h3>
+  <p class="subtitle">ui/RoutesFragment.java — Interactive Weighted Graph canvas, edge editor, and relaxation trace</p>
+  <pre><code>package com.smartlogistics.ui;
+
+import android.app.AlertDialog;
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.EditText;
+import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+
+import com.smartlogistics.R;
+import com.smartlogistics.data.LogisticsRepository;
+import com.smartlogistics.ds.WeightedGraph;
+import com.smartlogistics.model.Warehouse;
+import com.smartlogistics.ui.view.RouteGraphView;
+import com.smartlogistics.util.FormatUtils;
+
+import java.util.List;
+import java.util.Locale;
+
+public class RoutesFragment extends Fragment implements LogisticsRepository.DataChangeListener {
+
+    private LogisticsRepository repo;
+    private RouteGraphView graphView;
+    private Spinner spOrigin, spDest;
+    private TextView tvGraphStats, tvRoutePath, tvRouteMetrics, tvTrace;
+    private List&lt;Warehouse&gt; hubs;
+    private boolean nextTapSetsOrigin = true;
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
+        View v = inflater.inflate(R.layout.fragment_routes, container, false);
+        repo = LogisticsRepository.getInstance(requireContext());
+
+        graphView = v.findViewById(R.id.routeGraphView);
+        spOrigin = v.findViewById(R.id.spOrigin);
+        spDest = v.findViewById(R.id.spDestination);
+        tvGraphStats = v.findViewById(R.id.tvGraphStats);
+        tvRoutePath = v.findViewById(R.id.tvRoutePath);
+        tvRouteMetrics = v.findViewById(R.id.tvRouteMetrics);
+        tvTrace = v.findViewById(R.id.tvDijkstraTrace);
+
+        refreshGraphAndSpinners();
+
+        graphView.setOnNodeClickListener(code -&gt; {
+            int pos = findHubIndex(code);
+            if (pos &lt; 0) return;
+            if (nextTapSetsOrigin) {
+                spOrigin.setSelection(pos);
+                Toast.makeText(requireContext(), &quot;Origin set to &quot; + code, Toast.LENGTH_SHORT).show();
+            } else {
+                spDest.setSelection(pos);
+                Toast.makeText(requireContext(), &quot;Destination set to &quot; + code, Toast.LENGTH_SHORT).show();
+            }
+            nextTapSetsOrigin = !nextTapSetsOrigin;
+            runDijkstra();
+        });
+
+        v.findViewById(R.id.btnFindRoute).setOnClickListener(view -&gt; runDijkstra());
+        v.findViewById(R.id.btnAddEdge).setOnClickListener(view -&gt; showAddEdgeDialog());
+
+        // Pre-select an interesting multi-hop route on open (DEL -&gt; CHN or MUM -&gt; KOL)
+        int delIdx = findHubIndex(&quot;DEL&quot;);
+        int chnIdx = findHubIndex(&quot;CHN&quot;);
+        if (delIdx &gt;= 0) spOrigin.setSelection(delIdx);
+        if (chnIdx &gt;= 0) spDest.setSelection(chnIdx);
+        runDijkstra();
+
+        return v;
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        repo.addListener(this);
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        repo.removeListener(this);
+    }
+
+    @Override
+    public void onDataChanged() {
+        if (isAdded()) {
+            refreshGraphAndSpinners();
+            runDijkstra();
+        }
+    }
+
+    private void refreshGraphAndSpinners() {
+        hubs = repo.getWarehouses();
+        int prevOrig = spOrigin.getSelectedItemPosition();
+        int prevDest = spDest.getSelectedItemPosition();
+        ArrayAdapter&lt;Warehouse&gt; adapter = new ArrayAdapter&lt;&gt;(requireContext(),
+                android.R.layout.simple_spinner_dropdown_item, hubs);
+        spOrigin.setAdapter(adapter);
+        spDest.setAdapter(adapter);
+        if (prevOrig &gt;= 0 &amp;&amp; prevOrig &lt; hubs.size()) spOrigin.setSelection(prevOrig);
+        if (prevDest &gt;= 0 &amp;&amp; prevDest &lt; hubs.size()) spDest.setSelection(prevDest);
+
+        graphView.setGraphData(hubs, repo.getRouteEdges());
+        tvGraphStats.setText(repo.getGraph().getVertexCount() + &quot; Hubs &#183; &quot;
+                + repo.getGraph().getEdgeCount() + &quot; Edges&quot;);
+    }
+
+    private int findHubIndex(String code) {
+        if (hubs == null) return -1;
+        for (int i = 0; i &lt; hubs.size(); i++) {
+            if (hubs.get(i).getCode().equalsIgnoreCase(code)) return i;
+        }
+        return -1;
+    }
+
+    private void runDijkstra() {
+        if (hubs == null || hubs.isEmpty()) return;
+        Warehouse orig = (Warehouse) spOrigin.getSelectedItem();
+        Warehouse dest = (Warehouse) spDest.getSelectedItem();
+        if (orig == null || dest == null) return;
+
+        WeightedGraph.RouteResult res = repo.findShortestRoute(orig.getCode(), dest.getCode());
+        graphView.setHighlightedRoute(orig.getCode(), dest.getCode(), res.path);
+
+        if (res.found) {
+            tvRoutePath.setText(res.getPathString());
+            tvRouteMetrics.setText(String.format(Locale.getDefault(),
+                    &quot;Distance: %s  &#183;  ETA: %s  &#183;  Relaxed edges: %d&quot;,
+                    FormatUtils.formatDistance(res.totalDistanceKm),
+                    FormatUtils.formatHours(res.totalHours),
+                    res.relaxedEdges));
+        } else {
+            tvRoutePath.setText(&quot;No route found between &quot; + orig.getCode() + &quot; and &quot; + dest.getCode());
+            tvRouteMetrics.setText(&quot;Try adding a connecting road edge.&quot;);
+        }
+
+        StringBuilder sb = new StringBuilder();
+        for (String line : res.steps) {
+            sb.append(line).append(&quot;\n&quot;);
+        }
+        tvTrace.setText(sb.toString().trim());
+    }
+
+    private void showAddEdgeDialog() {
+        View view = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_add_edge, null, false);
+        Spinner spFrom = view.findViewById(R.id.dlgEdgeFrom);
+        Spinner spTo = view.findViewById(R.id.dlgEdgeTo);
+        EditText etDist = view.findViewById(R.id.dlgEdgeDist);
+        EditText etHours = view.findViewById(R.id.dlgEdgeHours);
+        Spinner spTraffic = view.findViewById(R.id.dlgEdgeTraffic);
+
+        ArrayAdapter&lt;Warehouse&gt; whAdapter = new ArrayAdapter&lt;&gt;(requireContext(),
+                android.R.layout.simple_spinner_dropdown_item, hubs);
+        spFrom.setAdapter(whAdapter);
+        spTo.setAdapter(whAdapter);
+        if (hubs.size() &gt; 1) spTo.setSelection(1);
+
+        String[] levels = {&quot;LOW&quot;, &quot;MODERATE&quot;, &quot;HIGH&quot;};
+        spTraffic.setAdapter(new ArrayAdapter&lt;&gt;(requireContext(),
+                android.R.layout.simple_spinner_dropdown_item, levels));
+
+        new AlertDialog.Builder(requireContext())
+                .setTitle(&quot;Add / Update Highway Edge&quot;)
+                .setView(view)
+                .setPositiveButton(&quot;Save Edge&quot;, (d, w) -&gt; {
+                    Warehouse from = (Warehouse) spFrom.getSelectedItem();
+                    Warehouse to = (Warehouse) spTo.getSelectedItem();
+                    if (from == null || to == null || from.getCode().equals(to.getCode())) {
+                        Toast.makeText(requireContext(), &quot;Pick two different hubs&quot;, Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    double dist = 400;
+                    double hrs = 7;
+                    try { dist = Double.parseDouble(etDist.getText().toString().trim()); } catch (Exception ignored) {}
+                    try { hrs = Double.parseDouble(etHours.getText().toString().trim()); } catch (Exception ignored) {}
+                    String traffic = (String) spTraffic.getSelectedItem();
+                    repo.addOrUpdateEdge(from.getCode(), to.getCode(), Math.max(1, dist), Math.max(0.5, hrs), traffic);
+                    Toast.makeText(requireContext(),
+                            &quot;Updated edge &quot; + from.getCode() + &quot; &lt;-&gt; &quot; + to.getCode() + &quot; (&quot; + dist + &quot; km)&quot;,
+                            Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton(&quot;Cancel&quot;, null)
+                .show();
+    }
+}
+</code></pre>
+</section><section class="code-block page-break">
+  <h3>15. Tracking Fragment (Linked List)</h3>
+  <p class="subtitle">ui/TrackingFragment.java — HashMap lookup + chronological Linked List event timeline</p>
+  <pre><code>package com.smartlogistics.ui;
+
+import android.graphics.drawable.GradientDrawable;
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.textfield.TextInputEditText;
+import com.smartlogistics.R;
+import com.smartlogistics.data.LogisticsRepository;
+import com.smartlogistics.ds.ShipmentHashMap;
+import com.smartlogistics.ds.ShipmentHistoryLinkedList;
+import com.smartlogistics.model.Shipment;
+import com.smartlogistics.model.ShipmentEvent;
+import com.smartlogistics.util.FormatUtils;
+
+import java.util.List;
+import java.util.Locale;
+
+public class TrackingFragment extends Fragment implements LogisticsRepository.DataChangeListener {
+
+    private static final String ARG_ID = &quot;shipment_id&quot;;
+
+    private LogisticsRepository repo;
+    private TextInputEditText etTrackId;
+    private TextView tvProof, tvId, tvStatus, tvRoute, tvDetails, tvTimelineTitle;
+    private ProgressBar pbProgress;
+    private MaterialCardView cardResult;
+    private MaterialButton btnAdvance;
+    private LinearLayout quickIdsContainer, timelineContainer;
+    private String activeShipmentId = &quot;SHP-1001&quot;;
+
+    public static TrackingFragment newInstance(String shipmentId) {
+        TrackingFragment f = new TrackingFragment();
+        Bundle args = new Bundle();
+        args.putString(ARG_ID, shipmentId);
+        f.setArguments(args);
+        return f;
+    }
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
+        View v = inflater.inflate(R.layout.fragment_tracking, container, false);
+        repo = LogisticsRepository.getInstance(requireContext());
+
+        etTrackId = v.findViewById(R.id.etTrackId);
+        tvProof = v.findViewById(R.id.tvTrackProof);
+        tvId = v.findViewById(R.id.tvTrackShipmentId);
+        tvStatus = v.findViewById(R.id.tvTrackStatusBadge);
+        tvRoute = v.findViewById(R.id.tvTrackRoute);
+        tvDetails = v.findViewById(R.id.tvTrackDetails);
+        tvTimelineTitle = v.findViewById(R.id.tvTimelineTitle);
+        pbProgress = v.findViewById(R.id.pbTrackProgress);
+        cardResult = v.findViewById(R.id.cardTrackResult);
+        btnAdvance = v.findViewById(R.id.btnAdvanceStatus);
+        quickIdsContainer = v.findViewById(R.id.quickIdsContainer);
+        timelineContainer = v.findViewById(R.id.timelineContainer);
+
+        if (getArguments() != null &amp;&amp; getArguments().containsKey(ARG_ID)) {
+            activeShipmentId = getArguments().getString(ARG_ID);
+        }
+        etTrackId.setText(activeShipmentId);
+
+        v.findViewById(R.id.btnTrack).setOnClickListener(view -&gt; {
+            String entered = etTrackId.getText() == null ? &quot;&quot; : etTrackId.getText().toString().trim().toUpperCase();
+            if (!entered.isEmpty()) {
+                activeShipmentId = entered;
+                performTrack(entered);
+            }
+        });
+
+        btnAdvance.setOnClickListener(view -&gt; advanceActiveShipment());
+
+        buildQuickChips();
+        performTrack(activeShipmentId);
+        return v;
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        repo.addListener(this);
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        repo.removeListener(this);
+    }
+
+    @Override
+    public void onDataChanged() {
+        if (isAdded()) {
+            buildQuickChips();
+            performTrack(activeShipmentId);
+        }
+    }
+
+    private void buildQuickChips() {
+        quickIdsContainer.removeAllViews();
+        List&lt;Shipment&gt; list = repo.getAllShipmentsSortedByAvl();
+        int max = Math.min(8, list.size());
+        for (int i = 0; i &lt; max; i++) {
+            final String id = list.get(i).getId();
+            TextView pill = new TextView(requireContext());
+            pill.setText(id);
+            pill.setTextSize(11f);
+            pill.setPadding(FormatUtils.dp(requireContext(), 10), FormatUtils.dp(requireContext(), 5),
+                    FormatUtils.dp(requireContext(), 10), FormatUtils.dp(requireContext(), 5));
+            pill.setTextColor(FormatUtils.statusColor(list.get(i).getStatus()));
+            pill.setBackground(UiHelpers.makePill(FormatUtils.statusBgColor(list.get(i).getStatus())));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.setMarginEnd(FormatUtils.dp(requireContext(), 6));
+            pill.setLayoutParams(lp);
+            pill.setOnClickListener(v -&gt; {
+                etTrackId.setText(id);
+                activeShipmentId = id;
+                performTrack(id);
+            });
+            quickIdsContainer.addView(pill);
+        }
+    }
+
+    private void performTrack(String id) {
+        ShipmentHashMap.LookupResult res = repo.findShipmentFast(id);
+        timelineContainer.removeAllViews();
+
+        if (res.shipment == null) {
+            cardResult.setVisibility(View.GONE);
+            tvProof.setText(String.format(Locale.getDefault(),
+                    &quot;HashMap miss at bucket[%d] after %d step(s) (%d &#181;s)&quot;,
+                    res.bucketIndex, res.steps, res.elapsedMicros));
+            tvTimelineTitle.setText(&quot;Shipment Not Found&quot;);
+            return;
+        }
+
+        Shipment s = res.shipment;
+        cardResult.setVisibility(View.VISIBLE);
+        tvProof.setText(String.format(Locale.getDefault(),
+                &quot;HashMap HIT: bucket[%d] &#183; steps=%d &#183; %d &#181;s (avg O(1))&quot;,
+                res.bucketIndex, res.steps, res.elapsedMicros));
+
+        tvId.setText(s.getId());
+        tvStatus.setText(Shipment.statusLabelFor(s.getStatus()).toUpperCase());
+        tvStatus.setTextColor(FormatUtils.statusColor(s.getStatus()));
+        tvStatus.setBackground(UiHelpers.makePill(FormatUtils.statusBgColor(s.getStatus())));
+
+        tvRoute.setText(s.getRoutePath());
+        pbProgress.setProgress(s.getProgressPercent());
+
+        String details = String.format(Locale.getDefault(),
+                &quot;Customer: %s\nPriority: %s (P%d)\nDistance: %.0f km &#183; Weight: %.1f kg\nDriver: %s\nCargo: %s\nDeadline: %s&quot;,
+                s.getCustomerName(), s.getPriorityLabel(), s.getPriority(),
+                s.getDistanceKm(), s.getWeightKg(),
+                s.getDriverName() == null ? &quot;Unassigned&quot; : s.getDriverName(),
+                s.getDescription(), FormatUtils.formatDateTime(s.getDeadlineMillis()));
+        tvDetails.setText(details);
+
+        btnAdvance.setEnabled(!Shipment.STATUS_DELIVERED.equals(s.getStatus()));
+        btnAdvance.setText(Shipment.STATUS_DELIVERED.equals(s.getStatus())
+                ? &quot;Shipment Delivered (Chain Complete)&quot;
+                : &quot;Advance Status (Append Linked List Node)&quot;);
+
+        // Render custom singly Linked List timeline
+        ShipmentHistoryLinkedList history = repo.getHistoryForShipment(s.getId());
+        tvTimelineTitle.setText(&quot;Shipment History Linked List (&quot; + history.size() + &quot; nodes)&quot;);
+
+        LayoutInflater inflater = LayoutInflater.from(requireContext());
+        ShipmentHistoryLinkedList.Node curr = history.getHead();
+        int idx = 0;
+        while (curr != null) {
+            ShipmentEvent ev = curr.event;
+            View nodeView = inflater.inflate(R.layout.item_timeline_event, timelineContainer, false);
+            View dot = nodeView.findViewById(R.id.timelineDot);
+            View line = nodeView.findViewById(R.id.timelineLine);
+            TextView tvNodeIdx = nodeView.findViewById(R.id.tvNodeIndex);
+            TextView tvEvStatus = nodeView.findViewById(R.id.tvEventStatus);
+            TextView tvEvTime = nodeView.findViewById(R.id.tvEventTime);
+            TextView tvEvLoc = nodeView.findViewById(R.id.tvEventLocation);
+            TextView tvEvNote = nodeView.findViewById(R.id.tvEventNote);
+            TextView tvNextPtr = nodeView.findViewById(R.id.tvNextPointer);
+
+            GradientDrawable dotBg = new GradientDrawable();
+            dotBg.setShape(GradientDrawable.OVAL);
+            dotBg.setColor(FormatUtils.statusColor(ev.getStatus()));
+            dot.setBackground(dotBg);
+
+            tvNodeIdx.setText(&quot;NODE &quot; + idx);
+            tvEvStatus.setText(Shipment.statusLabelFor(ev.getStatus()));
+            tvEvTime.setText(FormatUtils.formatDateTime(ev.getTimestampMillis()));
+            tvEvLoc.setText(&quot;Hub: &quot; + ev.getLocation());
+            tvEvNote.setText(ev.getNote());
+
+            if (curr.next != null) {
+                tvNextPtr.setText(&quot;next -&gt; NODE &quot; + (idx + 1));
+                line.setVisibility(View.VISIBLE);
+            } else {
+                tvNextPtr.setText(&quot;next -&gt; NULL (tail)&quot;);
+                line.setVisibility(View.INVISIBLE);
+            }
+
+            timelineContainer.addView(nodeView);
+            curr = curr.next;
+            idx++;
+        }
+    }
+
+    private void advanceActiveShipment() {
+        Shipment s = repo.getShipmentHashMap().get(activeShipmentId);
+        if (s == null) return;
+        String nextStatus;
+        String loc = s.getOriginCode();
+        String note;
+        switch (s.getStatus()) {
+            case Shipment.STATUS_PENDING:
+                nextStatus = Shipment.STATUS_SCHEDULED;
+                note = &quot;Scheduled for dispatch from origin warehouse&quot;;
+                break;
+            case Shipment.STATUS_SCHEDULED:
+                nextStatus = Shipment.STATUS_IN_TRANSIT;
+                note = &quot;Departed hub along Dijkstra shortest route&quot;;
+                break;
+            case Shipment.STATUS_IN_TRANSIT:
+                nextStatus = Shipment.STATUS_OUT_FOR_DELIVERY;
+                loc = s.getDestinationCode();
+                note = &quot;Reached destination hub; out for last-mile delivery&quot;;
+                break;
+            case Shipment.STATUS_OUT_FOR_DELIVERY:
+                nextStatus = Shipment.STATUS_DELIVERED;
+                loc = s.getDestinationCode();
+                note = &quot;Delivered safely and confirmed&quot;;
+                break;
+            default:
+                return;
+        }
+        repo.updateShipmentStatus(s.getId(), nextStatus, loc, note);
+        Toast.makeText(requireContext(),
+                &quot;Appended Linked List node: &quot; + Shipment.statusLabelFor(nextStatus),
+                Toast.LENGTH_SHORT).show();
+    }
+}
+</code></pre>
+</section><section class="code-block page-break">
+  <h3>16. Operations &amp; ADS Lab Fragment</h3>
+  <p class="subtitle">ui/MoreFragment.java — Priority Heap, Warehouses, Drivers, Customers, Reports + CSV, and ADS Lab</p>
+  <pre><code>package com.smartlogistics.ui;
+
+import android.app.AlertDialog;
+import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.chip.ChipGroup;
+import com.smartlogistics.MainActivity;
+import com.smartlogistics.R;
+import com.smartlogistics.data.LogisticsRepository;
+import com.smartlogistics.model.Customer;
+import com.smartlogistics.model.Driver;
+import com.smartlogistics.model.Shipment;
+import com.smartlogistics.model.Warehouse;
+import com.smartlogistics.ui.view.AvlTreeCanvasView;
+import com.smartlogistics.ui.view.BarChartView;
+import com.smartlogistics.ui.view.DonutChartView;
+import com.smartlogistics.ui.view.MinHeapCanvasView;
+import com.smartlogistics.util.FormatUtils;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+/**
+ * Operations &amp; MCA ADS Visualizer Hub hosting:
+ *  - Priority Heap (Min-Heap Priority Queue + Dispatch Urgent + Binary Tree Canvas)
+ *  - Warehouses (Inventory capacities &amp; stock updates)
+ *  - Drivers (Roster, availability toggle, add driver)
+ *  - Customers (Directory &amp; linked shipments)
+ *  - Reports (Analytics charts + CSV export/share)
+ *  - ADS Lab (Live AVL Tree Canvas + HashMap Buckets + FIFO Dispatch Queue)
+ */
+public class MoreFragment extends Fragment implements LogisticsRepository.DataChangeListener {
+
+    private LogisticsRepository repo;
+    private ChipGroup tabChips;
+    private LinearLayout content;
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
+        View v = inflater.inflate(R.layout.fragment_more, container, false);
+        repo = LogisticsRepository.getInstance(requireContext());
+
+        tabChips = v.findViewById(R.id.moreTabChips);
+        content = v.findViewById(R.id.moreContentContainer);
+
+        tabChips.setOnCheckedStateChangeListener((group, checkedIds) -&gt; renderSelectedTab());
+        renderSelectedTab();
+        return v;
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        repo.addListener(this);
+        renderSelectedTab();
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        repo.removeListener(this);
+    }
+
+    @Override
+    public void onDataChanged() {
+        if (isAdded()) renderSelectedTab();
+    }
+
+    private void renderSelectedTab() {
+        content.removeAllViews();
+        int id = tabChips.getCheckedChipId();
+        if (id == R.id.tabWarehouses) {
+            renderWarehouses();
+        } else if (id == R.id.tabDrivers) {
+            renderDrivers();
+        } else if (id == R.id.tabCustomers) {
+            renderCustomers();
+        } else if (id == R.id.tabReports) {
+            renderReports();
+        } else if (id == R.id.tabAdsLab) {
+            renderAdsLab();
+        } else {
+            renderPriorityHeap();
+        }
+    }
+
+    // ---- 1. PRIORITY QUEUE &amp; MIN-HEAP ----
+    private void renderPriorityHeap() {
+        LinearLayout topCard = addCard();
+        addTitle(topCard, &quot;Min-Heap Priority Queue&quot;);
+        addBody(topCard, &quot;Urgent shipments bubble to index [0] via binary Min-Heap sift-up. &quot;
+                + &quot;Ties break by earliest delivery deadline.&quot;);
+
+        List&lt;Shipment&gt; heapArray = repo.getPriorityQueue().getHeapArraySnapshot();
+        MinHeapCanvasView heapView = new MinHeapCanvasView(requireContext());
+        heapView.setLayoutParams(new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, FormatUtils.dp(requireContext(), 210)));
+        heapView.setHeapSnapshot(heapArray);
+        topCard.addView(heapView);
+
+        StringBuilder arrStr = new StringBuilder(&quot;Backing Array: &quot;);
+        for (int i = 0; i &lt; heapArray.size(); i++) {
+            if (i &gt; 0) arrStr.append(&quot; | &quot;);
+            arrStr.append(&quot;[&quot;).append(i).append(&quot;] P&quot;).append(heapArray.get(i).getPriority())
+                    .append(&quot; &quot;).append(heapArray.get(i).getId());
+        }
+        addMono(topCard, heapArray.isEmpty() ? &quot;Heap empty&quot; : arrStr.toString());
+
+        MaterialButton btnDispatch = makePrimaryButton(&quot;Extract-Min &amp; Dispatch Most Urgent&quot;);
+        btnDispatch.setOnClickListener(v -&gt; {
+            Shipment popped = repo.dispatchNextUrgent();
+            if (popped != null) {
+                Toast.makeText(requireContext(),
+                        &quot;Dispatched &quot; + popped.getId() + &quot; (&quot; + popped.getPriorityLabel() + &quot;)&quot;,
+                        Toast.LENGTH_LONG).show();
+            } else {
+                Toast.makeText(requireContext(), &quot;Priority Queue is empty!&quot;, Toast.LENGTH_SHORT).show();
+            }
+        });
+        topCard.addView(btnDispatch);
+
+        addSectionHeader(&quot;Prioritized Dispatch Order (Heap Sort)&quot;);
+        LayoutInflater inflater = LayoutInflater.from(requireContext());
+        for (Shipment s : repo.getPriorityQueue().getPrioritizedList()) {
+            content.addView(UiHelpers.inflateShipmentCard(inflater, s,
+                    v -&gt; UiHelpers.showShipmentActionsDialog(requireContext(), repo, s, id -&gt; {
+                        if (getActivity() instanceof MainActivity) {
+                            ((MainActivity) getActivity()).openTrackingForShipment(id);
+                        }
+                    })));
+        }
+    }
+
+    // ---- 2. WAREHOUSES ----
+    private void renderWarehouses() {
+        addSectionHeader(&quot;Warehouse Inventory Hubs (&quot; + repo.getWarehouses().size() + &quot;)&quot;);
+        for (Warehouse w : repo.getWarehouses()) {
+            LinearLayout card = addCard();
+            int pct = w.getUtilizationPercent();
+            addTitle(card, w.getCode() + &quot; &#183; &quot; + w.getName());
+            addBody(card, w.getCity() + &quot;  &#183;  Manager: &quot; + w.getManagerName() + &quot; (&quot; + w.getPhone() + &quot;)&quot;);
+
+            ProgressBar pb = new ProgressBar(requireContext(), null, android.R.attr.progressBarStyleHorizontal);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, FormatUtils.dp(requireContext(), 10));
+            lp.topMargin = FormatUtils.dp(requireContext(), 8);
+            pb.setLayoutParams(lp);
+            pb.setMax(100);
+            pb.setProgress(pct);
+            int barColor = pct &gt;= 85 ? Color.parseColor(&quot;#DC2626&quot;)
+                    : (pct &gt;= 65 ? Color.parseColor(&quot;#D97706&quot;) : Color.parseColor(&quot;#059669&quot;));
+            pb.getProgressDrawable().setTint(barColor);
+            card.addView(pb);
+
+            addBody(card, String.format(Locale.getDefault(),
+                    &quot;Stock: %,d / %,d units (%d%% utilized)&quot;, w.getUsedStock(), w.getCapacity(), pct));
+
+            MaterialButton btnUpdate = makeOutlinedButton(&quot;Update Stock Level&quot;);
+            btnUpdate.setOnClickListener(v -&gt; showUpdateStockDialog(w));
+            card.addView(btnUpdate);
+        }
+    }
+
+    private void showUpdateStockDialog(Warehouse w) {
+        EditText et = new EditText(requireContext());
+        et.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        et.setText(String.valueOf(w.getUsedStock()));
+        et.setPadding(40, 24, 40, 24);
+        new AlertDialog.Builder(requireContext())
+                .setTitle(&quot;Update Stock &#183; &quot; + w.getCode())
+                .setMessage(&quot;Max capacity: &quot; + w.getCapacity() + &quot; units&quot;)
+                .setView(et)
+                .setPositiveButton(&quot;Save&quot;, (d, which) -&gt; {
+                    try {
+                        int val = Integer.parseInt(et.getText().toString().trim());
+                        w.setUsedStock(Math.max(0, Math.min(w.getCapacity(), val)));
+                        repo.addOrUpdateWarehouse(w);
+                        Toast.makeText(requireContext(), &quot;Updated &quot; + w.getCode() + &quot; inventory&quot;, Toast.LENGTH_SHORT).show();
+                    } catch (Exception ignored) {}
+                })
+                .setNegativeButton(&quot;Cancel&quot;, null)
+                .show();
+    }
+
+    // ---- 3. DRIVERS ----
+    private void renderDrivers() {
+        MaterialButton btnAdd = makePrimaryButton(&quot;+ Add New Driver&quot;);
+        btnAdd.setOnClickListener(v -&gt; showAddDriverDialog());
+        content.addView(btnAdd);
+
+        addSectionHeader(&quot;Fleet Drivers (&quot; + repo.getDrivers().size() + &quot;)&quot;);
+        for (Driver d : repo.getDrivers()) {
+            LinearLayout card = addCard();
+            LinearLayout row = new LinearLayout(requireContext());
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            TextView tvName = new TextView(requireContext());
+            tvName.setText(d.getName());
+            tvName.setTextSize(15f);
+            tvName.setTypeface(null, Typeface.BOLD);
+            tvName.setTextColor(Color.parseColor(&quot;#0F172A&quot;));
+            tvName.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            row.addView(tvName);
+
+            TextView badge = new TextView(requireContext());
+            badge.setText(d.getStatus().replace(&#39;_&#39;, &#39; &#39;));
+            badge.setTextSize(10f);
+            badge.setTypeface(null, Typeface.BOLD);
+            badge.setPadding(FormatUtils.dp(requireContext(), 9), FormatUtils.dp(requireContext(), 3),
+                    FormatUtils.dp(requireContext(), 9), FormatUtils.dp(requireContext(), 3));
+            badge.setTextColor(FormatUtils.driverStatusColor(d.getStatus()));
+            badge.setBackground(UiHelpers.makePill(FormatUtils.driverStatusBgColor(d.getStatus())));
+            row.addView(badge);
+            card.addView(row);
+
+            addBody(card, String.format(Locale.getDefault(),
+                    &quot;%s &#183; %s (%s)\nCity: %s &#183; Phone: %s &#183; Completed: %d deliveries&quot;,
+                    d.getId(), d.getVehicleType(), d.getVehicleNumber(),
+                    d.getCurrentCity(), d.getPhone(), d.getCompletedDeliveries()));
+
+            MaterialButton btnStatus = makeOutlinedButton(&quot;Change Availability&quot;);
+            btnStatus.setOnClickListener(v -&gt; {
+                String[] opts = {Driver.STATUS_AVAILABLE, Driver.STATUS_ON_DELIVERY, Driver.STATUS_OFF_DUTY};
+                new AlertDialog.Builder(requireContext())
+                        .setTitle(&quot;Status for &quot; + d.getName())
+                        .setItems(opts, (dlg, which) -&gt; repo.updateDriverStatus(d, opts[which]))
+                        .show();
+            });
+            card.addView(btnStatus);
+        }
+    }
+
+    private void showAddDriverDialog() {
+        LinearLayout box = new LinearLayout(requireContext());
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(44, 24, 44, 8);
+        EditText etName = addDialogInput(box, &quot;Driver Name&quot;);
+        EditText etPhone = addDialogInput(box, &quot;Phone Number&quot;);
+        EditText etVeh = addDialogInput(box, &quot;Vehicle Number (e.g. KA-01-XY-1234)&quot;);
+        EditText etType = addDialogInput(box, &quot;Vehicle Type (e.g. Express Van)&quot;);
+        EditText etCity = addDialogInput(box, &quot;Base City Code (e.g. BLR)&quot;);
+
+        new AlertDialog.Builder(requireContext())
+                .setTitle(&quot;Add Driver&quot;)
+                .setView(box)
+                .setPositiveButton(&quot;Add&quot;, (d, w) -&gt; {
+                    String name = etName.getText().toString().trim();
+                    if (name.isEmpty()) return;
+                    repo.addDriver(name, etPhone.getText().toString().trim(),
+                            etVeh.getText().toString().trim(), etType.getText().toString().trim(),
+                            etCity.getText().toString().trim().toUpperCase());
+                    Toast.makeText(requireContext(), &quot;Added driver &quot; + name, Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton(&quot;Cancel&quot;, null)
+                .show();
+    }
+
+    // ---- 4. CUSTOMERS ----
+    private void renderCustomers() {
+        MaterialButton btnAdd = makePrimaryButton(&quot;+ Add New Customer&quot;);
+        btnAdd.setOnClickListener(v -&gt; showAddCustomerDialog());
+        content.addView(btnAdd);
+
+        addSectionHeader(&quot;Customers (&quot; + repo.getCustomers().size() + &quot;)&quot;);
+        for (Customer c : repo.getCustomers()) {
+            LinearLayout card = addCard();
+            List&lt;Shipment&gt; orders = repo.getShipmentsForCustomer(c.getId());
+            addTitle(card, c.getName() + &quot; &#183; &quot; + c.getCompany());
+            addBody(card, String.format(Locale.getDefault(),
+                    &quot;%s &#183; %s\n%s &#183; %s\nTotal Shipments: %d&quot;,
+                    c.getId(), c.getCity(), c.getEmail(), c.getPhone(), orders.size()));
+            if (!orders.isEmpty()) {
+                StringBuilder ids = new StringBuilder(&quot;Orders: &quot;);
+                for (int i = 0; i &lt; orders.size(); i++) {
+                    if (i &gt; 0) ids.append(&quot;, &quot;);
+                    ids.append(orders.get(i).getId());
+                }
+                addMono(card, ids.toString());
+            }
+        }
+    }
+
+    private void showAddCustomerDialog() {
+        LinearLayout box = new LinearLayout(requireContext());
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(44, 24, 44, 8);
+        EditText etName = addDialogInput(box, &quot;Contact Name&quot;);
+        EditText etCompany = addDialogInput(box, &quot;Company Name&quot;);
+        EditText etEmail = addDialogInput(box, &quot;Email&quot;);
+        EditText etPhone = addDialogInput(box, &quot;Phone&quot;);
+        EditText etCity = addDialogInput(box, &quot;City&quot;);
+
+        new AlertDialog.Builder(requireContext())
+                .setTitle(&quot;Add Customer&quot;)
+                .setView(box)
+                .setPositiveButton(&quot;Add&quot;, (d, w) -&gt; {
+                    String name = etName.getText().toString().trim();
+                    if (name.isEmpty()) return;
+                    repo.addCustomer(name, etEmail.getText().toString().trim(),
+                            etPhone.getText().toString().trim(),
+                            etCompany.getText().toString().trim(),
+                            etCity.getText().toString().trim());
+                    Toast.makeText(requireContext(), &quot;Added customer &quot; + name, Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton(&quot;Cancel&quot;, null)
+                .show();
+    }
+
+    // ---- 5. REPORTS &amp; ANALYTICS ----
+    private void renderReports() {
+        LinearLayout summaryCard = addCard();
+        addTitle(summaryCard, &quot;Executive Logistics Report&quot;);
+        int total = repo.getShipmentHashMap().size();
+        int delivered = repo.countByStatus(Shipment.STATUS_DELIVERED);
+        int rate = total == 0 ? 0 : Math.round((delivered * 100f) / total);
+        addBody(summaryCard, String.format(Locale.getDefault(),
+                &quot;Total Shipments: %d\nCompleted Deliveries: %d (%d%% completion rate)\n&quot; +
+                &quot;Total Network Distance: %s\nActive Hubs: %d  &#183;  Highway Edges: %d\n&quot; +
+                &quot;Available Drivers: %d / %d&quot;,
+                total, delivered, rate, FormatUtils.formatDistance(repo.getTotalDistanceKm()),
+                repo.getWarehouses().size(), repo.getRouteEdges().size(),
+                repo.countAvailableDrivers(), repo.getDrivers().size()));
+
+        MaterialButton btnShare = makePrimaryButton(&quot;Export &amp; Share CSV Report&quot;);
+        btnShare.setOnClickListener(v -&gt; {
+            String csv = repo.buildCsvReport();
+            Intent sendIntent = new Intent(Intent.ACTION_SEND);
+            sendIntent.setType(&quot;text/plain&quot;);
+            sendIntent.putExtra(Intent.EXTRA_SUBJECT, &quot;Smart Logistics Shipment Report (CSV)&quot;);
+            sendIntent.putExtra(Intent.EXTRA_TEXT, csv);
+            startActivity(Intent.createChooser(sendIntent, &quot;Share CSV Report&quot;));
+        });
+        summaryCard.addView(btnShare);
+
+        LinearLayout whCard = addCard();
+        addTitle(whCard, &quot;Warehouse Utilization (%)&quot;);
+        BarChartView whChart = new BarChartView(requireContext());
+        whChart.setLayoutParams(new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, FormatUtils.dp(requireContext(), 190)));
+        List&lt;BarChartView.BarEntry&gt; bars = new ArrayList&lt;&gt;();
+        for (Warehouse w : repo.getWarehouses()) {
+            int p = w.getUtilizationPercent();
+            int col = p &gt;= 85 ? Color.parseColor(&quot;#DC2626&quot;)
+                    : (p &gt;= 65 ? Color.parseColor(&quot;#D97706&quot;) : Color.parseColor(&quot;#2563EB&quot;));
+            bars.add(new BarChartView.BarEntry(w.getCode(), p, col));
+        }
+        whChart.setData(bars, &quot;%&quot;);
+        whCard.addView(whChart);
+
+        LinearLayout statusCard = addCard();
+        addTitle(statusCard, &quot;Delivery Completion Split&quot;);
+        DonutChartView donut = new DonutChartView(requireContext());
+        donut.setLayoutParams(new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, FormatUtils.dp(requireContext(), 160)));
+        List&lt;DonutChartView.Slice&gt; slices = new ArrayList&lt;&gt;();
+        slices.add(new DonutChartView.Slice(&quot;Delivered&quot;, delivered, Color.parseColor(&quot;#059669&quot;)));
+        slices.add(new DonutChartView.Slice(&quot;Active&quot;, total - delivered, Color.parseColor(&quot;#2563EB&quot;)));
+        donut.setData(slices, rate + &quot;%&quot;, &quot;Done&quot;);
+        statusCard.addView(donut);
+    }
+
+    // ---- 6. MCA ADS VISUALIZER LAB ----
+    private void renderAdsLab() {
+        // AVL Tree Card
+        LinearLayout avlCard = addCard();
+        addTitle(avlCard, &quot;1. Self-Balancing AVL Tree&quot;);
+        addBody(avlCard, String.format(Locale.getDefault(),
+                &quot;Nodes: %d  &#183;  Height: %d  &#183;  Sorted In-Order O(n) / Search O(log n)&quot;,
+                repo.getAvlTree().size(), repo.getAvlTree().getHeight()));
+
+        AvlTreeCanvasView avlView = new AvlTreeCanvasView(requireContext());
+        avlView.setLayoutParams(new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, FormatUtils.dp(requireContext(), 230)));
+        avlView.setAvlTree(repo.getAvlTree());
+        avlCard.addView(avlView);
+
+        StringBuilder rotText = new StringBuilder(&quot;Rotation Log (LL / RR / LR / RL):\n&quot;);
+        List&lt;String&gt; rotLog = repo.getAvlTree().getRotationLog();
+        if (rotLog.isEmpty()) {
+            rotText.append(&quot;(No rotations recorded yet)&quot;);
+        } else {
+            int start = Math.max(0, rotLog.size() - 6);
+            for (int i = start; i &lt; rotLog.size(); i++) {
+                rotText.append(&quot;• &quot;).append(rotLog.get(i)).append(&quot;\n&quot;);
+            }
+        }
+        addMono(avlCard, rotText.toString().trim());
+
+        // HashMap Buckets Card
+        LinearLayout hmCard = addCard();
+        addTitle(hmCard, &quot;2. Custom HashMap (Separate Chaining)&quot;);
+        addBody(hmCard, String.format(Locale.getDefault(),
+                &quot;Size: %d  &#183;  Capacity: %d  &#183;  Load Factor: %.2f  &#183;  Collisions: %d  &#183;  Resizes: %d&quot;,
+                repo.getShipmentHashMap().size(),
+                repo.getShipmentHashMap().getCapacity(),
+                repo.getShipmentHashMap().getLoadFactor(),
+                repo.getShipmentHashMap().getCollisions(),
+                repo.getShipmentHashMap().getResizeCount()));
+
+        StringBuilder bucketsSb = new StringBuilder();
+        List&lt;List&lt;String&gt;&gt; buckets = repo.getShipmentHashMap().getBucketChainsSnapshot();
+        for (int i = 0; i &lt; buckets.size(); i++) {
+            List&lt;String&gt; chain = buckets.get(i);
+            bucketsSb.append(String.format(Locale.getDefault(), &quot;[%02d] -&gt; &quot;, i));
+            if (chain.isEmpty()) {
+                bucketsSb.append(&quot;NULL&quot;);
+            } else {
+                for (int j = 0; j &lt; chain.size(); j++) {
+                    bucketsSb.append(chain.get(j)).append(&quot; -&gt; &quot;);
+                }
+                bucketsSb.append(&quot;NULL&quot;);
+            }
+            if (i &lt; buckets.size() - 1) bucketsSb.append(&quot;\n&quot;);
+        }
+        addMono(hmCard, bucketsSb.toString());
+
+        // FIFO Dispatch Queue Card
+        LinearLayout qCard = addCard();
+        addTitle(qCard, &quot;3. FIFO Dispatch Queue (Linked Nodes)&quot;);
+        List&lt;Shipment&gt; qList = repo.getDispatchQueue().toList();
+        if (qList.isEmpty()) {
+            addMono(qCard, &quot;FRONT -&gt; NULL (Queue empty)&quot;);
+        } else {
+            StringBuilder qSb = new StringBuilder(&quot;FRONT -&gt; &quot;);
+            for (Shipment s : qList) {
+                qSb.append(&quot;[&quot;).append(s.getId()).append(&quot;] -&gt; &quot;);
+            }
+            qSb.append(&quot;REAR (NULL)&quot;);
+            addMono(qCard, qSb.toString());
+        }
+    }
+
+    // ---- Small UI Builder Helpers ----
+    private LinearLayout addCard() {
+        MaterialCardView card = new MaterialCardView(requireContext());
+        card.setCardBackgroundColor(Color.WHITE);
+        card.setRadius(FormatUtils.dp(requireContext(), 14));
+        card.setCardElevation(FormatUtils.dp(requireContext(), 1));
+        card.setStrokeColor(Color.parseColor(&quot;#E2E8F0&quot;));
+        card.setStrokeWidth(FormatUtils.dp(requireContext(), 1));
+        LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        cardLp.bottomMargin = FormatUtils.dp(requireContext(), 12);
+        card.setLayoutParams(cardLp);
+
+        LinearLayout inner = new LinearLayout(requireContext());
+        inner.setOrientation(LinearLayout.VERTICAL);
+        int pad = FormatUtils.dp(requireContext(), 14);
+        inner.setPadding(pad, pad, pad, pad);
+        card.addView(inner);
+        content.addView(card);
+        return inner;
+    }
+
+    private void addSectionHeader(String text) {
+        TextView tv = new TextView(requireContext());
+        tv.setText(text);
+        tv.setTextSize(14.5f);
+        tv.setTypeface(null, Typeface.BOLD);
+        tv.setTextColor(Color.parseColor(&quot;#0F172A&quot;));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = FormatUtils.dp(requireContext(), 6);
+        lp.bottomMargin = FormatUtils.dp(requireContext(), 8);
+        tv.setLayoutParams(lp);
+        content.addView(tv);
+    }
+
+    private void addTitle(LinearLayout parent, String text) {
+        TextView tv = new TextView(requireContext());
+        tv.setText(text);
+        tv.setTextSize(15f);
+        tv.setTypeface(null, Typeface.BOLD);
+        tv.setTextColor(Color.parseColor(&quot;#0F172A&quot;));
+        parent.addView(tv);
+    }
+
+    private void addBody(LinearLayout parent, String text) {
+        TextView tv = new TextView(requireContext());
+        tv.setText(text);
+        tv.setTextSize(12.2f);
+        tv.setTextColor(Color.parseColor(&quot;#475569&quot;));
+        tv.setLineSpacing(4f, 1f);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = FormatUtils.dp(requireContext(), 4);
+        tv.setLayoutParams(lp);
+        parent.addView(tv);
+    }
+
+    private void addMono(LinearLayout parent, String text) {
+        TextView tv = new TextView(requireContext());
+        tv.setText(text);
+        tv.setTextSize(10.5f);
+        tv.setTypeface(Typeface.MONOSPACE);
+        tv.setTextColor(Color.parseColor(&quot;#1E293B&quot;));
+        tv.setBackgroundColor(Color.parseColor(&quot;#F8FAFC&quot;));
+        int p = FormatUtils.dp(requireContext(), 10);
+        tv.setPadding(p, p, p, p);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = FormatUtils.dp(requireContext(), 8);
+        tv.setLayoutParams(lp);
+        parent.addView(tv);
+    }
+
+    private MaterialButton makePrimaryButton(String text) {
+        MaterialButton b = new MaterialButton(requireContext());
+        b.setText(text);
+        b.setAllCaps(false);
+        b.setCornerRadius(FormatUtils.dp(requireContext(), 10));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = FormatUtils.dp(requireContext(), 10);
+        lp.bottomMargin = FormatUtils.dp(requireContext(), 4);
+        b.setLayoutParams(lp);
+        return b;
+    }
+
+    private MaterialButton makeOutlinedButton(String text) {
+        MaterialButton b = new MaterialButton(requireContext(), null,
+                com.google.android.material.R.attr.materialButtonOutlinedStyle);
+        b.setText(text);
+        b.setAllCaps(false);
+        b.setCornerRadius(FormatUtils.dp(requireContext(), 10));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = FormatUtils.dp(requireContext(), 8);
+        b.setLayoutParams(lp);
+        return b;
+    }
+
+    private EditText addDialogInput(LinearLayout box, String hint) {
+        EditText et = new EditText(requireContext());
+        et.setHint(hint);
+        box.addView(et);
+        return et;
+    }
+}
+</code></pre>
+</section><section class="code-block page-break">
+  <h3>17. JUnit 4 Unit Tests</h3>
+  <p class="subtitle">src/test/java/com/smartlogistics/DataStructuresTest.java — 6/6 tests passing (0 failures)</p>
+  <pre><code>package com.smartlogistics;
+
+import com.smartlogistics.ds.AVLTree;
+import com.smartlogistics.ds.DispatchQueue;
+import com.smartlogistics.ds.MinHeap;
+import com.smartlogistics.ds.ShipmentHashMap;
+import com.smartlogistics.ds.ShipmentHistoryLinkedList;
+import com.smartlogistics.ds.ShipmentPriorityQueue;
+import com.smartlogistics.ds.WeightedGraph;
+import com.smartlogistics.model.Shipment;
+import com.smartlogistics.model.ShipmentEvent;
+
+import org.junit.Test;
+
+import java.util.List;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+
+public class DataStructuresTest {
+
+    private Shipment makeShipment(String id, int priority, long deadline) {
+        return new Shipment(id, &quot;CUS-1&quot;, &quot;Test Customer&quot;, &quot;DEL&quot;, &quot;BLR&quot;,
+                Shipment.STATUS_PENDING, priority, 100, 1500, &quot;DEL -&gt; HYD -&gt; BLR&quot;,
+                null, &quot;Unassigned&quot;, &quot;Cargo&quot;, deadline, 0L, 0L);
+    }
+
+    @Test
+    public void testWeightedGraphDijkstraShortestPath() {
+        WeightedGraph graph = new WeightedGraph();
+        graph.addUndirectedEdge(&quot;A&quot;, &quot;B&quot;, 10, 1, &quot;LOW&quot;);
+        graph.addUndirectedEdge(&quot;B&quot;, &quot;C&quot;, 10, 1, &quot;LOW&quot;);
+        graph.addUndirectedEdge(&quot;A&quot;, &quot;C&quot;, 50, 4, &quot;HIGH&quot;);
+        graph.addUndirectedEdge(&quot;C&quot;, &quot;D&quot;, 5, 0.5, &quot;LOW&quot;);
+
+        WeightedGraph.RouteResult result = graph.dijkstra(&quot;A&quot;, &quot;D&quot;);
+        assertTrue(result.found);
+        assertEquals(25.0, result.totalDistanceKm, 0.001);
+        assertEquals(&quot;A -&gt; B -&gt; C -&gt; D&quot;, result.getPathString());
+        assertFalse(result.steps.isEmpty());
+    }
+
+    @Test
+    public void testMinHeapOrderingAndRemove() {
+        MinHeap&lt;Integer&gt; heap = new MinHeap&lt;&gt;();
+        heap.insert(40);
+        heap.insert(10);
+        heap.insert(30);
+        heap.insert(5);
+        heap.insert(20);
+
+        assertEquals(Integer.valueOf(5), heap.peek());
+        assertTrue(heap.remove(10));
+        assertEquals(Integer.valueOf(5), heap.extractMin());
+        assertEquals(Integer.valueOf(20), heap.extractMin());
+        assertEquals(Integer.valueOf(30), heap.extractMin());
+        assertEquals(Integer.valueOf(40), heap.extractMin());
+        assertTrue(heap.isEmpty());
+    }
+
+    @Test
+    public void testPriorityQueueOrdersByPriorityThenDeadline() {
+        ShipmentPriorityQueue pq = new ShipmentPriorityQueue();
+        pq.enqueue(makeShipment(&quot;SHP-3&quot;, Shipment.PRIORITY_LOW, 100));
+        pq.enqueue(makeShipment(&quot;SHP-2&quot;, Shipment.PRIORITY_CRITICAL, 500));
+        pq.enqueue(makeShipment(&quot;SHP-1&quot;, Shipment.PRIORITY_CRITICAL, 200));
+        pq.enqueue(makeShipment(&quot;SHP-4&quot;, Shipment.PRIORITY_HIGH, 150));
+
+        assertEquals(&quot;SHP-1&quot;, pq.dequeueUrgent().getId());
+        assertEquals(&quot;SHP-2&quot;, pq.dequeueUrgent().getId());
+        assertEquals(&quot;SHP-4&quot;, pq.dequeueUrgent().getId());
+        assertEquals(&quot;SHP-3&quot;, pq.dequeueUrgent().getId());
+        assertNull(pq.dequeueUrgent());
+    }
+
+    @Test
+    public void testCustomHashMapResizeAndLookup() {
+        ShipmentHashMap map = new ShipmentHashMap(8);
+        for (int i = 1; i &lt;= 20; i++) {
+            String id = &quot;SHP-&quot; + (1000 + i);
+            map.put(id, makeShipment(id, Shipment.PRIORITY_MEDIUM, i * 10L));
+        }
+        assertEquals(20, map.size());
+        assertTrue(map.getCapacity() &gt;= 32);
+        assertTrue(map.getResizeCount() &gt;= 1);
+
+        ShipmentHashMap.LookupResult res = map.lookupWithStats(&quot;SHP-1015&quot;);
+        assertNotNull(res.shipment);
+        assertEquals(&quot;SHP-1015&quot;, res.shipment.getId());
+        assertTrue(res.steps &gt;= 1);
+
+        assertTrue(map.remove(&quot;SHP-1015&quot;));
+        assertNull(map.get(&quot;SHP-1015&quot;));
+        assertEquals(19, map.size());
+    }
+
+    @Test
+    public void testAvlTreeBalanceAndTraversals() {
+        AVLTree tree = new AVLTree();
+        // Ascending insertion triggers RR rotations
+        for (int i = 1; i &lt;= 10; i++) {
+            String id = String.format(&quot;SHP-%04d&quot;, i);
+            tree.insert(makeShipment(id, Shipment.PRIORITY_MEDIUM, i));
+        }
+        assertEquals(10, tree.size());
+        assertTrue(&quot;AVL height must stay logarithmic&quot;, tree.getHeight() &lt;= 4);
+        assertFalse(tree.getRotationLog().isEmpty());
+
+        List&lt;Shipment&gt; sorted = tree.inOrderTraversal();
+        assertEquals(&quot;SHP-0001&quot;, sorted.get(0).getId());
+        assertEquals(&quot;SHP-0010&quot;, sorted.get(9).getId());
+
+        tree.delete(&quot;SHP-0004&quot;);
+        assertEquals(9, tree.size());
+        assertNull(tree.search(&quot;SHP-0004&quot;));
+        assertNotNull(tree.search(&quot;SHP-0007&quot;));
+    }
+
+    @Test
+    public void testHistoryLinkedListAndDispatchQueue() {
+        ShipmentHistoryLinkedList history = new ShipmentHistoryLinkedList();
+        history.append(new ShipmentEvent(1, &quot;SHP-1&quot;, Shipment.STATUS_PENDING, &quot;DEL&quot;, &quot;Created&quot;, 100));
+        history.append(new ShipmentEvent(2, &quot;SHP-1&quot;, Shipment.STATUS_IN_TRANSIT, &quot;HYD&quot;, &quot;Departed&quot;, 200));
+        history.append(new ShipmentEvent(3, &quot;SHP-1&quot;, Shipment.STATUS_DELIVERED, &quot;BLR&quot;, &quot;Done&quot;, 300));
+        assertEquals(3, history.size());
+        assertEquals(&quot;DEL&quot;, history.getHead().event.getLocation());
+        assertEquals(&quot;BLR&quot;, history.toList().get(2).getLocation());
+
+        DispatchQueue q = new DispatchQueue();
+        q.enqueue(makeShipment(&quot;SHP-A&quot;, 2, 100));
+        q.enqueue(makeShipment(&quot;SHP-B&quot;, 1, 200));
+        q.enqueue(makeShipment(&quot;SHP-C&quot;, 3, 300));
+        assertEquals(&quot;SHP-A&quot;, q.dequeue().getId());
+        assertTrue(q.removeById(&quot;SHP-C&quot;));
+        assertEquals(&quot;SHP-B&quot;, q.dequeue().getId());
+        assertTrue(q.isEmpty());
+    }
+}
+</code></pre>
+</section>
+</div>
+</body>
+</html>

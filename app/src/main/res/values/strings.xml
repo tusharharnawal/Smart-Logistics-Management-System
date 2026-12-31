@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Smart Logistics</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_shipments">Shipments</string>
+    <string name="nav_routes">Routes</string>
+    <string name="nav_tracking">Track</string>
+    <string name="nav_more">More</string>
+</resources>

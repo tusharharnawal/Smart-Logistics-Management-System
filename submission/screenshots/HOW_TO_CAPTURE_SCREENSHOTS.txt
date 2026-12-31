@@ -1,0 +1,20 @@
+HOW TO CAPTURE REAL SCREENSHOTS FROM ANDROID STUDIO
+=====================================================
+
+1. Open Android Studio with SmartLogistics loaded.
+2. Click the green Run button (triangle) to launch the app on your Pixel 4 emulator or connected phone.
+3. Open "Running Devices" (right sidebar or View -> Tool Windows -> Running Devices).
+4. Navigate to each screen in the app and click the Camera icon ("Take Screenshot") in the Running Devices toolbar.
+5. Save the PNG files into this folder (submission\screenshots\) with these exact names so SmartLogistics_Submission_Report.html automatically displays them:
+
+   01_dashboard.png      -> Dashboard tab (KPI cards, Status & Priority charts)
+   02_shipments.png      -> Shipments tab (HashMap O(1) search & AVL sorted list)
+   03_routes.png         -> Routes tab (Graph & Dijkstra shortest path + trace)
+   04_tracking.png       -> Track tab (HashMap lookup + Linked List timeline)
+   05_priority_heap.png  -> More -> Priority Heap (Min-Heap tree & array)
+   06_ads_lab.png        -> More -> ADS Lab (AVL Tree, HashMap buckets, Queue)
+   07_warehouses.png     -> More -> Warehouses
+   08_reports.png        -> More -> Reports
+
+6. Double-click submission\SmartLogistics_Submission_Report.html to open it in Chrome/Edge.
+7. Press Ctrl + P -> "Save as PDF" to generate your final PDF submission report!
